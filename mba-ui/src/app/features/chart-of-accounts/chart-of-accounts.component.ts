@@ -22,6 +22,8 @@ export class ChartOfAccountsComponent implements OnInit {
   saving    = signal(false);
   formError = signal('');
 
+  expanded = signal(new Set<string>());
+
   types: AccountType[] = ['Asset','Liability','Equity','Revenue','Expense'];
   typeLabels: Record<AccountType, string> = {
     Asset: 'أصول', Liability: 'خصوم', Equity: 'حقوق ملكية',
@@ -35,10 +37,27 @@ export class ChartOfAccountsComponent implements OnInit {
   load() {
     this.loading.set(true);
     this.svc.getTree().subscribe({
-      next: t => { this.tree.set(t); this.loading.set(false); },
+      next: t => {
+        this.tree.set(t);
+        this.loading.set(false);
+        // expand only root nodes by default
+        const s = new Set<string>();
+        t.forEach(n => s.add(n.id));
+        this.expanded.set(s);
+      },
       error: () => { this.error.set('فشل في تحميل البيانات'); this.loading.set(false); }
     });
     this.svc.getFlat().subscribe(f => this.flat.set(f));
+  }
+
+  toggle(id: string) {
+    const s = new Set(this.expanded());
+    s.has(id) ? s.delete(id) : s.add(id);
+    this.expanded.set(s);
+  }
+
+  isExpanded(id: string): boolean {
+    return this.expanded().has(id);
   }
 
   openNew(parent?: AccountNode) {

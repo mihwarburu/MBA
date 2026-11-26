@@ -180,8 +180,20 @@ tfoot .totals-row td {
   &:hover { background: var(--bg); }
   &:hover .row-actions { opacity: 1; }
 }
+.chevron-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex-shrink: 0;
+  background: none; border: none; cursor: pointer;
+  color: var(--grey); padding: 0;
+  svg { transition: transform .18s ease; }
+  &:hover { color: var(--navy); }
+  &.expanded svg { transform: rotate(0deg); }
+  svg { transform: rotate(-90deg); }
+}
+.chevron-placeholder { width: 20px; height: 20px; flex-shrink: 0; }
 .node-code  { font-family: monospace; color: var(--grey); font-size: 12px; min-width: 50px; }
 .node-name  { flex: 1; font-size: 13px; }
+.node-name.has-children { cursor: pointer; &:hover { color: var(--navy); } }
 .row-actions { opacity: 0; display: flex; gap: 4px; transition: opacity .15s; }
 .ob-badge   { font-size: 11px; color: var(--grey); font-variant-numeric: tabular-nums; }
 

@@ -19,8 +19,15 @@
     @for (node of nodes; track node.id) {
       <li class="tree-item">
         <div class="tree-row">
+          @if (node.children.length) {
+            <button class="chevron-btn" (click)="toggle(node.id)" [class.expanded]="isExpanded(node.id)" title="توسيع / طي">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          } @else {
+            <span class="chevron-placeholder"></span>
+          }
           <span class="node-code">{{ node.code }}</span>
-          <span class="node-name">{{ node.nameAr }}</span>
+          <span class="node-name" [class.has-children]="node.children.length" (click)="node.children.length ? toggle(node.id) : null">{{ node.nameAr }}</span>
           <span class="type-badge type-{{ node.accountType.toLowerCase() }}">{{ node.accountTypeName }}</span>
           @if (node.openingBalance !== 0) {
             <span class="ob-badge">{{ node.openingBalance | number:'1.2-2' }}</span>
@@ -33,7 +40,7 @@
             }
           </div>
         </div>
-        @if (node.children.length) {
+        @if (node.children.length && isExpanded(node.id)) {
           <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children }" />
         }
       </li>

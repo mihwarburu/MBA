@@ -17,8 +17,8 @@ export class TrialBalanceComponent {
   loading = signal(false);
   error   = signal('');
 
-  from = new Date(new Date().getFullYear(), 0, 1).toISOString().slice(0,10);
-  to   = new Date().toISOString().slice(0,10);
+  from = `${new Date().getFullYear()}-01-01`;
+  to   = new Date().toLocaleDateString('en-CA');
 
   totalDebit   = computed(() => this.rows().reduce((s, r) => s + r.totalDebit,    0));
   totalCredit  = computed(() => this.rows().reduce((s, r) => s + r.totalCredit,   0));
