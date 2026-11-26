@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MBA.Api/MBA.Api.csproj" />
+  <Project Path="MBA.Application/MBA.Application.csproj" />
+  <Project Path="MBA.Domain/MBA.Domain.csproj" />
+  <Project Path="MBA.Infrastructure/MBA.Infrastructure.csproj" />
+</Solution>

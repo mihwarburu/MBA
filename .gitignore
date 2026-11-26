@@ -1,0 +1,17 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.db
+*.db-shm
+*.db-wal
+
+# Angular
+mba-ui/node_modules/
+mba-ui/dist/
+mba-ui/.angular/
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store

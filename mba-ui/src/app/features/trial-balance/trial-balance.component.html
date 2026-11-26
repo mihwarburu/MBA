@@ -1,0 +1,53 @@
+<div class="page-header">
+  <h2>ميزان المراجعة</h2>
+</div>
+
+<div class="filter-bar">
+  <label>من</label>
+  <input type="date" [(ngModel)]="from" />
+  <label>إلى</label>
+  <input type="date" [(ngModel)]="to" />
+  <button class="btn-primary" (click)="load()">عرض</button>
+</div>
+
+@if (loading()) { <div class="loading">جاري التحميل...</div> }
+@if (error())   { <div class="error-msg">{{ error() }}</div> }
+
+@if (rows().length) {
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>الكود</th>
+          <th>اسم الحساب</th>
+          <th>النوع</th>
+          <th class="num">الرصيد الافتتاحي</th>
+          <th class="num">مدين</th>
+          <th class="num">دائن</th>
+          <th class="num">الرصيد الختامي</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.accountId) {
+          <tr>
+            <td class="mono">{{ row.code }}</td>
+            <td>{{ row.nameAr }}</td>
+            <td><span class="type-badge type-{{ row.accountType.toLowerCase() }}">{{ typeLabel(row.accountType) }}</span></td>
+            <td class="num">{{ row.openingBalance  | number:'1.2-2' }}</td>
+            <td class="num">{{ row.totalDebit      | number:'1.2-2' }}</td>
+            <td class="num">{{ row.totalCredit     | number:'1.2-2' }}</td>
+            <td class="num bold">{{ row.closingBalance | number:'1.2-2' }}</td>
+          </tr>
+        }
+      </tbody>
+      <tfoot>
+        <tr class="totals-row">
+          <td colspan="4">الإجمالي</td>
+          <td class="num bold">{{ totalDebit()   | number:'1.2-2' }}</td>
+          <td class="num bold">{{ totalCredit()  | number:'1.2-2' }}</td>
+          <td class="num bold">{{ totalClosing() | number:'1.2-2' }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+}

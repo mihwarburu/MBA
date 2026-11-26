@@ -1,0 +1,104 @@
+<div class="page-header">
+  <h2>شجرة الحسابات</h2>
+  <button class="btn-primary" (click)="openNew()">+ حساب جديد</button>
+</div>
+
+@if (loading()) {
+  <div class="loading">جاري التحميل...</div>
+}
+@if (error()) {
+  <div class="error-msg">{{ error() }}</div>
+}
+
+<div class="tree-wrap">
+  <ng-container *ngTemplateOutlet="nodeList; context: { nodes: tree() }" />
+</div>
+
+<ng-template #nodeList let-nodes="nodes">
+  <ul class="tree-list">
+    @for (node of nodes; track node.id) {
+      <li class="tree-item">
+        <div class="tree-row">
+          <span class="node-code">{{ node.code }}</span>
+          <span class="node-name">{{ node.nameAr }}</span>
+          <span class="type-badge type-{{ node.accountType.toLowerCase() }}">{{ node.accountTypeName }}</span>
+          @if (node.openingBalance !== 0) {
+            <span class="ob-badge">{{ node.openingBalance | number:'1.2-2' }}</span>
+          }
+          <div class="row-actions">
+            <button class="btn-sm" (click)="openNew(node)" title="إضافة حساب فرعي">+</button>
+            <button class="btn-sm" (click)="edit(node)" title="تعديل">✏️</button>
+            @if (node.isLeaf) {
+              <button class="btn-sm btn-danger" (click)="delete(node.id)" title="حذف">🗑️</button>
+            }
+          </div>
+        </div>
+        @if (node.children.length) {
+          <ng-container *ngTemplateOutlet="nodeList; context: { nodes: node.children }" />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>
+
+@if (showForm()) {
+  <div class="modal-overlay" (click)="showForm.set(false)">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ form.id ? 'تعديل حساب' : 'حساب جديد' }}</h3>
+        <button class="close-btn" (click)="showForm.set(false)">✕</button>
+      </div>
+
+      @if (formError()) {
+        <div class="error-msg">{{ formError() }}</div>
+      }
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>الكود *</label>
+          <input [(ngModel)]="form.code" placeholder="مثال: 1101" />
+        </div>
+        <div class="form-group">
+          <label>نوع الحساب *</label>
+          <select [(ngModel)]="form.accountType">
+            @for (t of types; track t) {
+              <option [value]="t">{{ typeLabels[t] }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>الاسم بالعربي *</label>
+          <input [(ngModel)]="form.nameAr" placeholder="اسم الحساب بالعربي" />
+        </div>
+        <div class="form-group full">
+          <label>الاسم بالإنجليزي</label>
+          <input [(ngModel)]="form.nameEn" placeholder="Account name in English" />
+        </div>
+        <div class="form-group">
+          <label>الحساب الرئيسي</label>
+          <select [(ngModel)]="form.parentId">
+            <option [value]="null">— بدون —</option>
+            @for (a of flat(); track a.id) {
+              <option [value]="a.id">{{ a.code }} — {{ a.nameAr }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الرصيد الافتتاحي</label>
+          <input type="number" [(ngModel)]="form.openingBalance" />
+        </div>
+        <div class="form-group full">
+          <label>ملاحظات</label>
+          <textarea [(ngModel)]="form.notes" rows="2"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="showForm.set(false)">إلغاء</button>
+        <button class="btn-primary" (click)="save()" [disabled]="saving()">
+          {{ saving() ? 'جاري الحفظ...' : 'حفظ' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

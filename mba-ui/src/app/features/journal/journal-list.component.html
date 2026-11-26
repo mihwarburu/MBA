@@ -1,0 +1,55 @@
+<div class="page-header">
+  <h2>قيود اليومية</h2>
+  <a routerLink="/journal/new" class="btn-primary">+ قيد جديد</a>
+</div>
+
+<div class="filter-bar">
+  <input type="date" [(ngModel)]="from" placeholder="من" />
+  <input type="date" [(ngModel)]="to"   placeholder="إلى" />
+  <button class="btn-secondary" (click)="search()">بحث</button>
+</div>
+
+@if (loading()) { <div class="loading">جاري التحميل...</div> }
+
+@if (result(); as r) {
+  <div class="table-meta">{{ r.total }} قيد — صفحة {{ page }} من {{ r.totalPages }}</div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>رقم القيد</th>
+          <th>التاريخ</th>
+          <th>البيان</th>
+          <th>مجموع المدين</th>
+          <th>مجموع الدائن</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entry of r.items; track entry.id) {
+          <tr>
+            <td class="mono">{{ entry.entryNumber }}</td>
+            <td>{{ entry.date | date:'yyyy-MM-dd' }}</td>
+            <td>{{ entry.descriptionAr }}</td>
+            <td class="num">{{ entry.totalDebit | number:'1.2-2' }}</td>
+            <td class="num">{{ entry.totalCredit | number:'1.2-2' }}</td>
+            <td class="actions">
+              <button class="btn-sm btn-danger" (click)="delete(entry.id)">حذف</button>
+            </td>
+          </tr>
+        }
+        @empty {
+          <tr><td colspan="6" class="empty">لا توجد قيود</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (r.totalPages > 1) {
+    <div class="pagination">
+      @for (p of pages; track p) {
+        <button class="page-btn" [class.active]="p === page" (click)="goPage(p)">{{ p }}</button>
+      }
+    </div>
+  }
+}
