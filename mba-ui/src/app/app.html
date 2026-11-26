@@ -1,11 +1,12 @@
 <div class="layout">
 
-  <nav class="sidebar">
+  <nav class="sidebar" [class.collapsed]="collapsed()">
+
     <a class="sidebar-brand" routerLink="/journal">
       <div class="sidebar-brand-icon">
         <img src="logo.png" alt="Logo" />
       </div>
-      <div>
+      <div class="sidebar-brand-info">
         <div class="sidebar-brand-text">محور برو</div>
         <div class="sidebar-brand-sub">نظام المحاسبة</div>
       </div>
@@ -13,62 +14,78 @@
 
     <div class="sidebar-nav">
 
-      <!-- Accounting -->
       <div class="sidebar-section-label">الحسابات</div>
 
       <div class="sidebar-dropdown" [class.open]="open() === 'journal'">
-        <div class="sidebar-link has-submenu" [class.active]="open() === 'journal'" (click)="toggle('journal')">
+        <div class="sidebar-link has-submenu" [class.active]="open() === 'journal'"
+             (click)="toggle('journal')" title="اليومية">
           <i class="bi bi-journal-text icon"></i>
-          اليومية
+          <span class="link-text">اليومية</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
         </div>
         <div class="sidebar-submenu">
-          <a routerLink="/journal" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
-             class="sidebar-link sidebar-sublink">
-            <i class="bi bi-list-ul icon"></i> قائمة القيود
+          <a routerLink="/journal" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="sidebar-link sidebar-sublink" title="قائمة القيود">
+            <i class="bi bi-list-ul icon"></i>
+            <span class="link-text">قائمة القيود</span>
           </a>
           <a routerLink="/journal/new" routerLinkActive="active"
-             class="sidebar-link sidebar-sublink">
-            <i class="bi bi-plus-circle icon"></i> قيد جديد
+             class="sidebar-link sidebar-sublink" title="قيد جديد">
+            <i class="bi bi-plus-circle icon"></i>
+            <span class="link-text">قيد جديد</span>
           </a>
         </div>
       </div>
 
-      <!-- Reports -->
       <div class="sidebar-section-label">التقارير</div>
 
       <div class="sidebar-dropdown" [class.open]="open() === 'reports'">
-        <div class="sidebar-link has-submenu" [class.active]="open() === 'reports'" (click)="toggle('reports')">
+        <div class="sidebar-link has-submenu" [class.active]="open() === 'reports'"
+             (click)="toggle('reports')" title="التقارير">
           <i class="bi bi-bar-chart-line icon"></i>
-          التقارير
+          <span class="link-text">التقارير</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
         </div>
         <div class="sidebar-submenu">
           <a routerLink="/trial-balance" routerLinkActive="active"
-             class="sidebar-link sidebar-sublink">
-            <i class="bi bi-layout-three-columns icon"></i> ميزان المراجعة
+             class="sidebar-link sidebar-sublink" title="ميزان المراجعة">
+            <i class="bi bi-layout-three-columns icon"></i>
+            <span class="link-text">ميزان المراجعة</span>
           </a>
         </div>
       </div>
 
-      <!-- Master Data -->
       <div class="sidebar-section-label">البيانات الأساسية</div>
 
       <div class="sidebar-dropdown" [class.open]="open() === 'master'">
-        <div class="sidebar-link has-submenu" [class.active]="open() === 'master'" (click)="toggle('master')">
+        <div class="sidebar-link has-submenu" [class.active]="open() === 'master'"
+             (click)="toggle('master')" title="البيانات الأساسية">
           <i class="bi bi-database icon"></i>
-          البيانات الأساسية
+          <span class="link-text">البيانات الأساسية</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
         </div>
         <div class="sidebar-submenu">
           <a routerLink="/accounts" routerLinkActive="active"
-             class="sidebar-link sidebar-sublink">
-            <i class="bi bi-diagram-3 icon"></i> شجرة الحسابات
+             class="sidebar-link sidebar-sublink" title="شجرة الحسابات">
+            <i class="bi bi-diagram-3 icon"></i>
+            <span class="link-text">شجرة الحسابات</span>
           </a>
         </div>
       </div>
 
     </div>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-link sidebar-toggle-btn" (click)="toggleSidebar()"
+              [title]="collapsed() ? 'توسيع القائمة' : 'طي القائمة'">
+        <i class="bi icon"
+           [class.bi-chevron-double-right]="!collapsed()"
+           [class.bi-chevron-double-left]="collapsed()"></i>
+        <span class="link-text">طي القائمة</span>
+      </button>
+    </div>
+
   </nav>
 
   <main class="main-content">

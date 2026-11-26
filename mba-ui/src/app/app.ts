@@ -10,7 +10,8 @@ import { filter } from 'rxjs/operators';
 })
 export class App {
   private router = inject(Router);
-  open = signal<string | null>(null);
+  open      = signal<string | null>(null);
+  collapsed = signal<boolean>(false);
 
   constructor() {
     this.syncOpen(this.router.url);
@@ -20,12 +21,19 @@ export class App {
   }
 
   private syncOpen(url: string) {
-    if (url.startsWith('/journal'))       this.open.set('journal');
+    if (url.startsWith('/journal'))            this.open.set('journal');
     else if (url.startsWith('/trial-balance')) this.open.set('reports');
-    else if (url.startsWith('/accounts')) this.open.set('master');
+    else if (url.startsWith('/accounts'))      this.open.set('master');
   }
 
   toggle(key: string) {
-    this.open.update(v => v === key ? null : key);
+    if (this.collapsed()) {
+      this.collapsed.set(false);
+      this.open.set(key);
+    } else {
+      this.open.update(v => v === key ? null : key);
+    }
   }
+
+  toggleSidebar() { this.collapsed.update(v => !v); }
 }
