@@ -54,6 +54,7 @@ export class App {
     else if (url.startsWith('/vehicles/new'))         { this.open.set('purchases'); this.pageTitle.set('سيارة جديدة'); }
     else if (url.startsWith('/vehicles'))             { this.open.set('purchases'); this.pageTitle.set('السيارات'); }
     else                                              {                             this.pageTitle.set('لوحة التحكم'); }
+
   }
 
   toggle(key: string) {
