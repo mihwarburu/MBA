@@ -2,11 +2,12 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { JournalService } from '../../core/services/journal.service';
+import { TranslatePipe } from '../../core/translate.pipe';
 import { TrialBalanceRow } from '../../core/models/journal.model';
 
 @Component({
   selector: 'app-trial-balance',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './trial-balance.component.html',
   styleUrl: './trial-balance.component.scss'
 })

@@ -2,10 +2,11 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 @Component({
   selector: 'app-vendor-form',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './vendor-form.component.html',
   styleUrl: './vendor-form.component.scss'
 })

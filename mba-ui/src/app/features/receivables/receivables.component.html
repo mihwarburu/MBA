@@ -1,21 +1,21 @@
 <section class="hub-section">
-  <h3 class="hub-section-title">اختصارات</h3>
+  <h3 class="hub-section-title">{{ 'اختصارات' | translate }}</h3>
   <div class="shortcuts-strip">
     @for (s of shortcuts; track s.label) {
-      <div class="shortcut-chip">{{ s.label }}</div>
+      <div class="shortcut-chip">{{ s.label | translate }}</div>
     }
   </div>
 </section>
 
 <section class="hub-section">
-  <h3 class="hub-section-title">التقارير والبيانات الأساسية</h3>
+  <h3 class="hub-section-title">{{ 'التقارير والبيانات الأساسية' | translate }}</h3>
   <div class="hub-grid">
     @for (card of cards; track card.title) {
       <div class="hub-card">
-        <div class="hub-card-header">{{ card.title }}</div>
+        <div class="hub-card-header">{{ card.title | translate }}</div>
         <ul class="hub-card-list">
           @for (item of card.items; track item) {
-            <li class="hub-card-item">{{ item }}</li>
+            <li class="hub-card-item">{{ item | translate }}</li>
           }
         </ul>
       </div>

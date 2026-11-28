@@ -1,71 +1,71 @@
 @if (saved()) {
-  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> تم حفظ المورد بنجاح</div>
+  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> {{ 'تم حفظ المورد بنجاح' | translate }}</div>
 }
 <div class="page-header">
   <div class="page-title-group">
-    <button class="btn-back" (click)="cancel()"><i class="bi bi-arrow-right"></i></button>
-    <h2>مورد جديد</h2>
+    <button class="btn-back" (click)="cancel()" [attr.aria-label]="'رجوع' | translate" [title]="'رجوع' | translate"><i class="bi bi-arrow-right"></i></button>
+    <h2>{{ 'مورد جديد' | translate }}</h2>
   </div>
   <div class="header-actions">
-    <button class="btn-secondary" (click)="cancel()">إلغاء</button>
+    <button class="btn-secondary" (click)="cancel()">{{ 'إلغاء' | translate }}</button>
     <button class="btn-primary" [disabled]="!isValid()" (click)="save()">
-      <i class="bi bi-floppy"></i> حفظ
+      <i class="bi bi-floppy"></i> {{ 'حفظ' | translate }}
     </button>
   </div>
 </div>
 
 <div class="form-cards">
   <div class="form-card">
-    <div class="card-header"><i class="bi bi-info-circle"></i> المعلومات الأساسية</div>
+    <div class="card-header"><i class="bi bi-info-circle"></i> {{ 'المعلومات الأساسية' | translate }}</div>
     <div class="card-body">
       <div class="field-row">
         <div class="field">
-          <label>الاسم <span class="req">*</span></label>
-          <input type="text" [value]="name()" (input)="name.set($any($event.target).value)" placeholder="اسم المورد" />
+          <label for="name">{{ 'الاسم' | translate }} <span class="req">*</span></label>
+          <input id="name" type="text" [value]="name()" (input)="name.set($any($event.target).value)" [placeholder]="'اسم المورد' | translate" />
         </div>
         <div class="field">
-          <label>معلومات التواصل</label>
-          <input type="text" [value]="contactInfo()" (input)="contactInfo.set($any($event.target).value)" placeholder="رقم الهاتف أو البريد" />
+          <label for="contactInfo">{{ 'معلومات التواصل' | translate }}</label>
+          <input id="contactInfo" type="text" [value]="contactInfo()" (input)="contactInfo.set($any($event.target).value)" [placeholder]="'رقم الهاتف أو البريد' | translate" />
         </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label>المعرف الضريبي</label>
-          <input type="text" [value]="taxId()" (input)="taxId.set($any($event.target).value)" placeholder="Tax ID" />
+          <label for="taxId">{{ 'المعرف الضريبي' | translate }}</label>
+          <input id="taxId" type="text" [value]="taxId()" (input)="taxId.set($any($event.target).value)" placeholder="Tax ID" />
         </div>
         <div class="field">
-          <label>الرقم الضريبي (15 رقم)</label>
-          <input type="text" maxlength="15" [value]="taxNumber()" (input)="taxNumber.set($any($event.target).value)" placeholder="300XXXXXXXXXXXX" />
+          <label for="taxNumber">{{ 'الرقم الضريبي (15 رقم)' | translate }}</label>
+          <input id="taxNumber" type="text" maxlength="15" [value]="taxNumber()" (input)="taxNumber.set($any($event.target).value)" placeholder="300XXXXXXXXXXXX" />
         </div>
       </div>
     </div>
   </div>
 
   <div class="form-card">
-    <div class="card-header"><i class="bi bi-geo-alt"></i> العنوان الوطني</div>
+    <div class="card-header"><i class="bi bi-geo-alt"></i> {{ 'العنوان الوطني' | translate }}</div>
     <div class="card-body">
       <div class="field-row three">
         <div class="field">
-          <label>الدولة</label>
-          <input type="text" [value]="country()" (input)="country.set($any($event.target).value)" />
+          <label for="country">{{ 'الدولة' | translate }}</label>
+          <input id="country" type="text" [value]="country()" (input)="country.set($any($event.target).value)" [placeholder]="'الدولة' | translate" />
         </div>
         <div class="field">
-          <label>المنطقة / المدينة</label>
-          <input type="text" [value]="state()" (input)="state.set($any($event.target).value)" placeholder="الرياض" />
+          <label for="state">{{ 'المنطقة / المدينة' | translate }}</label>
+          <input id="state" type="text" [value]="state()" (input)="state.set($any($event.target).value)" [placeholder]="'المنطقة أو المدينة' | translate" />
         </div>
         <div class="field">
-          <label>الحي</label>
-          <input type="text" [value]="district()" (input)="district.set($any($event.target).value)" />
+          <label for="district">{{ 'الحي' | translate }}</label>
+          <input id="district" type="text" [value]="district()" (input)="district.set($any($event.target).value)" [placeholder]="'الحي' | translate" />
         </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label>الشارع</label>
-          <input type="text" [value]="street()" (input)="street.set($any($event.target).value)" />
+          <label for="street">{{ 'الشارع' | translate }}</label>
+          <input id="street" type="text" [value]="street()" (input)="street.set($any($event.target).value)" [placeholder]="'الشارع' | translate" />
         </div>
         <div class="field">
-          <label>الرمز البريدي</label>
-          <input type="text" [value]="postal()" (input)="postal.set($any($event.target).value)" />
+          <label for="postal">{{ 'الرمز البريدي' | translate }}</label>
+          <input id="postal" type="text" [value]="postal()" (input)="postal.set($any($event.target).value)" placeholder="XXXXX" />
         </div>
       </div>
     </div>
@@ -73,34 +73,34 @@
 
   <div class="form-card">
     <div class="card-header">
-      <span><i class="bi bi-geo"></i> عنوان الشحن</span>
+      <span><i class="bi bi-geo"></i> {{ 'عنوان الشحن' | translate }}</span>
       <button type="button" class="btn-copy" (click)="copyAddress()">
-        <i class="bi bi-copy"></i> نفس العنوان الوطني
+        <i class="bi bi-copy"></i> {{ 'نفس العنوان الوطني' | translate }}
       </button>
     </div>
     <div class="card-body">
       <div class="field-row three">
         <div class="field">
-          <label>الدولة</label>
-          <input type="text" [value]="shipCountry()" (input)="shipCountry.set($any($event.target).value)" />
+          <label for="shipCountry">{{ 'الدولة' | translate }}</label>
+          <input id="shipCountry" type="text" [value]="shipCountry()" (input)="shipCountry.set($any($event.target).value)" [placeholder]="'الدولة' | translate" />
         </div>
         <div class="field">
-          <label>المنطقة / المدينة</label>
-          <input type="text" [value]="shipState()" (input)="shipState.set($any($event.target).value)" />
+          <label for="shipState">{{ 'المنطقة / المدينة' | translate }}</label>
+          <input id="shipState" type="text" [value]="shipState()" (input)="shipState.set($any($event.target).value)" [placeholder]="'المنطقة أو المدينة' | translate" />
         </div>
         <div class="field">
-          <label>الحي</label>
-          <input type="text" [value]="shipDistrict()" (input)="shipDistrict.set($any($event.target).value)" />
+          <label for="shipDistrict">{{ 'الحي' | translate }}</label>
+          <input id="shipDistrict" type="text" [value]="shipDistrict()" (input)="shipDistrict.set($any($event.target).value)" [placeholder]="'الحي' | translate" />
         </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label>الشارع</label>
-          <input type="text" [value]="shipStreet()" (input)="shipStreet.set($any($event.target).value)" />
+          <label for="shipStreet">{{ 'الشارع' | translate }}</label>
+          <input id="shipStreet" type="text" [value]="shipStreet()" (input)="shipStreet.set($any($event.target).value)" [placeholder]="'الشارع' | translate" />
         </div>
         <div class="field">
-          <label>الرمز البريدي</label>
-          <input type="text" [value]="shipPostal()" (input)="shipPostal.set($any($event.target).value)" />
+          <label for="shipPostal">{{ 'الرمز البريدي' | translate }}</label>
+          <input id="shipPostal" type="text" [value]="shipPostal()" (input)="shipPostal.set($any($event.target).value)" placeholder="XXXXX" />
         </div>
       </div>
     </div>

@@ -2,11 +2,12 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AccountService } from '../../core/services/account.service';
+import { TranslatePipe } from '../../core/translate.pipe';
 import { AccountNode, SaveAccountNode, AccountType } from '../../core/models/account.model';
 
 @Component({
   selector: 'app-chart-of-accounts',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './chart-of-accounts.component.html',
   styleUrl: './chart-of-accounts.component.scss'
 })

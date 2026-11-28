@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { inject } from '@angular/core';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 @Component({
   selector: 'app-payment-voucher-form',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './payment-voucher-form.component.html',
   styleUrl: './payment-voucher-form.component.scss'
 })
@@ -42,6 +43,6 @@ export class PaymentVoucherFormComponent {
   cancel() { this.router.navigate(['/payment-vouchers']); }
 
   formatBalance(n: number) {
-    return n.toLocaleString('ar-SA', { minimumFractionDigits: 2 });
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 }

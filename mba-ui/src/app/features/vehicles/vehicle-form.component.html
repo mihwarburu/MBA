@@ -1,38 +1,38 @@
 @if (saved()) {
-  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> تم حفظ المركبة بنجاح</div>
+  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> {{ 'تم حفظ السيارة بنجاح' | translate }}</div>
 }
 <div class="page-header">
   <div class="page-title-group">
-    <button class="btn-back" (click)="cancel()"><i class="bi bi-arrow-right"></i></button>
-    <h2>مركبة جديدة</h2>
+    <button class="btn-back" (click)="cancel()" [attr.aria-label]="'رجوع' | translate" [title]="'رجوع' | translate"><i class="bi bi-arrow-right"></i></button>
+    <h2>{{ 'سيارة جديدة' | translate }}</h2>
   </div>
   <div class="header-actions">
-    <button class="btn-secondary" (click)="cancel()">إلغاء</button>
-    <button class="btn-primary" [disabled]="!isValid()" (click)="save()"><i class="bi bi-floppy"></i> حفظ</button>
+    <button class="btn-secondary" (click)="cancel()">{{ 'إلغاء' | translate }}</button>
+    <button class="btn-primary" [disabled]="!isValid()" (click)="save()"><i class="bi bi-floppy"></i> {{ 'حفظ' | translate }}</button>
   </div>
 </div>
 
 <div class="form-cards narrow">
   <div class="form-card">
-    <div class="card-header"><i class="bi bi-car-front"></i> بيانات المركبة</div>
+    <div class="card-header"><i class="bi bi-car-front"></i> {{ 'بيانات السيارة' | translate }}</div>
     <div class="card-body">
       <div class="field">
-        <label>رقم اللوحة <span class="req">*</span></label>
-        <input type="text" [value]="plateNumber()" (input)="plateNumber.set($any($event.target).value)"
-          placeholder="أ ب ج 1234" class="plate-input" />
+        <label for="plateNumber">{{ 'رقم اللوحة' | translate }} <span class="req">*</span></label>
+        <input id="plateNumber" type="text" [value]="plateNumber()" (input)="plateNumber.set($any($event.target).value)"
+          [placeholder]="'أ ب ج 1234' | translate" class="plate-input" />
       </div>
       <div class="field">
-        <label>الناقل <span class="req">*</span></label>
-        <select [value]="carrierId()" (change)="carrierId.set($any($event.target).value)">
-          <option value="">— اختر الناقل —</option>
+        <label for="carrierId">{{ 'الناقل' | translate }} <span class="req">*</span></label>
+        <select id="carrierId" [value]="carrierId()" (change)="carrierId.set($any($event.target).value)">
+          <option value="">{{ '— اختر الناقل —' | translate }}</option>
           @for (c of carriers; track c) {
             <option [value]="c">{{ c }}</option>
           }
         </select>
       </div>
       <div class="field">
-        <label>ملاحظات</label>
-        <input type="text" [value]="notes()" (input)="notes.set($any($event.target).value)" placeholder="أي ملاحظات إضافية..." />
+        <label for="notes">{{ 'ملاحظات' | translate }}</label>
+        <input id="notes" type="text" [value]="notes()" (input)="notes.set($any($event.target).value)" [placeholder]="'أي ملاحظات إضافية...' | translate" />
       </div>
     </div>
   </div>

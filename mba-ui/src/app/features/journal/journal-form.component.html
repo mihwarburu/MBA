@@ -1,5 +1,5 @@
 <div class="page-header">
-  <h2>قيد يومية جديد</h2>
+  <h2>{{ 'قيد يومية جديد' | translate }}</h2>
 </div>
 
 @if (error()) {
@@ -9,48 +9,48 @@
 <div class="form-card">
   <div class="form-grid">
     <div class="form-group">
-      <label>التاريخ *</label>
-      <input type="date" [(ngModel)]="date" />
+      <label for="date">{{ 'التاريخ' | translate }} *</label>
+      <input id="date" type="date" [(ngModel)]="date" />
     </div>
     <div class="form-group full">
-      <label>البيان (عربي) *</label>
-      <input [(ngModel)]="descriptionAr" placeholder="وصف القيد" />
+      <label for="descriptionAr">{{ 'البيان (عربي) *' | translate }}</label>
+      <input id="descriptionAr" [(ngModel)]="descriptionAr" [placeholder]="'وصف القيد' | translate" />
     </div>
     <div class="form-group full">
-      <label>البيان (إنجليزي)</label>
-      <input [(ngModel)]="descriptionEn" placeholder="Entry description" />
+      <label for="descriptionEn">{{ 'البيان (إنجليزي)' | translate }}</label>
+      <input id="descriptionEn" [(ngModel)]="descriptionEn" placeholder="Entry description" />
     </div>
   </div>
 
   <div class="lines-section">
     <div class="lines-header">
-      <span>الحساب</span>
-      <span>مدين</span>
-      <span>دائن</span>
-      <span>ملاحظة</span>
+      <span>{{ 'الحساب' | translate }}</span>
+      <span>{{ 'مدين' | translate }}</span>
+      <span>{{ 'دائن' | translate }}</span>
+      <span>{{ 'ملاحظة' | translate }}</span>
       <span></span>
     </div>
 
     @for (line of lines; track $index) {
       <div class="line-row">
-        <select [(ngModel)]="line.accountNodeId">
-          <option value="">— اختر حساب —</option>
+        <select [(ngModel)]="line.accountNodeId" [title]="'الحساب' | translate">
+          <option value="">{{ '— اختر حساب —' | translate }}</option>
           @for (a of accounts(); track a.id) {
             <option [value]="a.id">{{ a.code }} — {{ a.nameAr }}</option>
           }
         </select>
-        <input type="number" [(ngModel)]="line.debit"  min="0" step="0.01" placeholder="0.00" />
-        <input type="number" [(ngModel)]="line.credit" min="0" step="0.01" placeholder="0.00" />
-        <input [(ngModel)]="line.notes" placeholder="ملاحظة" />
+        <input type="number" [(ngModel)]="line.debit"  min="0" step="0.01" placeholder="0.00" [title]="'مدين' | translate" />
+        <input type="number" [(ngModel)]="line.credit" min="0" step="0.01" placeholder="0.00" [title]="'دائن' | translate" />
+        <input [(ngModel)]="line.notes" [placeholder]="'ملاحظة' | translate" [title]="'ملاحظة' | translate" />
         <button class="btn-sm btn-danger" (click)="removeLine($index)"
-                [disabled]="lines.length <= 2">✕</button>
+                [disabled]="lines.length <= 2" [title]="'حذف السطر' | translate"><i class="bi bi-x-lg"></i></button>
       </div>
     }
 
-    <button class="btn-secondary btn-add-line" (click)="addLine()">+ إضافة سطر</button>
+    <button class="btn-secondary btn-add-line" (click)="addLine()"><i class="bi bi-plus-lg"></i> {{ 'إضافة سطر' | translate }}</button>
 
     <div class="totals-row">
-      <span>الإجمالي</span>
+      <span>{{ 'الإجمالي' | translate }}</span>
       <span class="num" [class.unbalanced]="!balanced">{{ totalDebit | number:'1.2-2' }}</span>
       <span class="num" [class.unbalanced]="!balanced">{{ totalCredit | number:'1.2-2' }}</span>
       <span></span>
@@ -58,15 +58,15 @@
     </div>
     @if (!balanced) {
       <div class="balance-warning">
-        الفرق: {{ (totalDebit - totalCredit) | number:'1.2-2' }} — القيد يجب أن يكون متوازناً
+        {{ 'الفرق:' | translate }} {{ (totalDebit - totalCredit) | number:'1.2-2' }} {{ '— القيد يجب أن يكون متوازناً' | translate }}
       </div>
     }
   </div>
 
   <div class="form-actions">
-    <button class="btn-secondary" (click)="cancel()">إلغاء</button>
+    <button class="btn-secondary" (click)="cancel()">{{ 'إلغاء' | translate }}</button>
     <button class="btn-primary" (click)="save()" [disabled]="saving() || !balanced">
-      {{ saving() ? 'جاري الحفظ...' : 'حفظ القيد' }}
+      {{ (saving() ? 'جاري الحفظ...' : 'حفظ القيد') | translate }}
     </button>
   </div>
 </div>

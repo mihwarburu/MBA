@@ -1,16 +1,16 @@
 <div class="page-header">
-  <h2>ميزان المراجعة</h2>
+  <h2>{{ 'ميزان المراجعة' | translate }}</h2>
 </div>
 
 <div class="filter-bar">
-  <label>من</label>
+  <label>{{ 'من' | translate }}</label>
   <input type="date" [(ngModel)]="from" />
-  <label>إلى</label>
+  <label>{{ 'إلى' | translate }}</label>
   <input type="date" [(ngModel)]="to" />
-  <button class="btn-primary" (click)="load()">عرض</button>
+  <button class="btn-primary" (click)="load()">{{ 'عرض' | translate }}</button>
 </div>
 
-@if (loading()) { <div class="loading">جاري التحميل...</div> }
+@if (loading()) { <div class="loading">{{ 'جاري التحميل...' | translate }}</div> }
 @if (error())   { <div class="error-msg">{{ error() }}</div> }
 
 @if (rows().length) {
@@ -18,13 +18,13 @@
     <table class="data-table">
       <thead>
         <tr>
-          <th>الكود</th>
-          <th>اسم الحساب</th>
-          <th>النوع</th>
-          <th class="num">الرصيد الافتتاحي</th>
-          <th class="num">مدين</th>
-          <th class="num">دائن</th>
-          <th class="num">الرصيد الختامي</th>
+          <th>{{ 'الكود' | translate }}</th>
+          <th>{{ 'اسم الحساب' | translate }}</th>
+          <th>{{ 'النوع' | translate }}</th>
+          <th class="num">{{ 'الرصيد الافتتاحي' | translate }}</th>
+          <th class="num">{{ 'مدين' | translate }}</th>
+          <th class="num">{{ 'دائن' | translate }}</th>
+          <th class="num">{{ 'الرصيد الختامي' | translate }}</th>
         </tr>
       </thead>
       <tbody>
@@ -32,7 +32,7 @@
           <tr>
             <td class="mono">{{ row.code }}</td>
             <td>{{ row.nameAr }}</td>
-            <td><span class="type-badge type-{{ row.accountType.toLowerCase() }}">{{ typeLabel(row.accountType) }}</span></td>
+            <td><span class="type-badge type-{{ row.accountType.toLowerCase() }}">{{ typeLabel(row.accountType) | translate }}</span></td>
             <td class="num">{{ row.openingBalance  | number:'1.2-2' }}</td>
             <td class="num">{{ row.totalDebit      | number:'1.2-2' }}</td>
             <td class="num">{{ row.totalCredit     | number:'1.2-2' }}</td>
@@ -42,7 +42,7 @@
       </tbody>
       <tfoot>
         <tr class="totals-row">
-          <td colspan="4">الإجمالي</td>
+          <td colspan="4">{{ 'الإجمالي' | translate }}</td>
           <td class="num bold">{{ totalDebit()   | number:'1.2-2' }}</td>
           <td class="num bold">{{ totalCredit()  | number:'1.2-2' }}</td>
           <td class="num bold">{{ totalClosing() | number:'1.2-2' }}</td>

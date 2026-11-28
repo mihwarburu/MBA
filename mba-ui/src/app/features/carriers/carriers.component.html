@@ -2,38 +2,38 @@
   <div class="page-title-wrap">
     <div class="page-icon"><i class="bi bi-truck"></i></div>
     <div>
-      <h2>الناقلون</h2>
-      <div class="page-sub">إدارة الناقلين وبيانات التوصيل</div>
+      <h2>{{ 'الناقلون' | translate }}</h2>
+      <div class="page-sub">{{ 'إدارة الناقلين وبيانات التوصيل' | translate }}</div>
     </div>
   </div>
-  <button class="btn-primary" (click)="newCarrier()"><i class="bi bi-plus-lg"></i> ناقل جديد</button>
+  <button class="btn-primary" (click)="newCarrier()"><i class="bi bi-plus-lg"></i> {{ 'ناقل جديد' | translate }}</button>
 </div>
 
 <div class="filter-bar">
-  <input type="text" placeholder="ابحث بالاسم أو رقم الهوية..."
+  <input type="text" [placeholder]="'ابحث بالاسم أو رقم الهوية...' | translate"
     [value]="search()" (input)="search.set($any($event.target).value)" />
   @if (search()) {
-    <button class="btn-clear" (click)="search.set('')"><i class="bi bi-x-lg"></i></button>
+    <button class="btn-clear" (click)="search.set('')" [title]="'مسح البحث' | translate"><i class="bi bi-x-lg"></i></button>
   }
-  <span class="count-chip">{{ rows().length }} ناقل</span>
+  <span class="count-chip">{{ rows().length }} {{ 'ناقل' | translate }}</span>
 </div>
 
 <div class="table-wrap">
   <table class="data-table">
     <thead>
       <tr>
-        <th>الناقل</th>
-        <th>رقم الهوية الوطنية</th>
-        <th>معلومات التواصل</th>
-        <th>المدينة</th>
-        <th>المورد المرتبط</th>
-        <th class="text-center">الحالة</th>
-        <th class="text-center">الإجراءات</th>
+        <th>{{ 'الناقل' | translate }}</th>
+        <th>{{ 'رقم الهوية الوطنية' | translate }}</th>
+        <th>{{ 'معلومات التواصل' | translate }}</th>
+        <th>{{ 'المدينة' | translate }}</th>
+        <th>{{ 'المورد المرتبط' | translate }}</th>
+        <th class="text-center">{{ 'الحالة' | translate }}</th>
+        <th class="text-center">{{ 'الإجراءات' | translate }}</th>
       </tr>
     </thead>
     <tbody>
       @if (rows().length === 0) {
-        <tr><td colspan="7" class="empty">لا يوجد ناقلون</td></tr>
+        <tr><td colspan="7" class="empty">{{ 'لا يوجد ناقلون' | translate }}</td></tr>
       }
       @for (c of rows(); track c.id) {
         <tr class="md-row" [class.inactive]="!c.isActive">
@@ -49,16 +49,16 @@
           <td class="city-cell">{{ c.linkedVendor || '—' }}</td>
           <td class="text-center">
             @if (c.isActive) {
-              <span class="status-badge active"><i class="bi bi-check-circle-fill"></i> نشط</span>
+              <span class="status-badge active"><i class="bi bi-check-circle-fill"></i> {{ 'نشط' | translate }}</span>
             } @else {
-              <span class="status-badge inactive"><i class="bi bi-dash-circle"></i> غير نشط</span>
+              <span class="status-badge inactive"><i class="bi bi-dash-circle"></i> {{ 'غير نشط' | translate }}</span>
             }
           </td>
           <td class="text-center">
             <div class="row-acts">
-              <button class="act act-blue" title="عرض"><i class="bi bi-eye"></i></button>
-              <button class="act act-amber" title="تعديل"><i class="bi bi-pencil"></i></button>
-              <button class="act act-red" title="حذف"><i class="bi bi-trash"></i></button>
+              <button class="act act-blue" [title]="'عرض' | translate"><i class="bi bi-eye"></i></button>
+              <button class="act act-amber" [title]="'تعديل' | translate"><i class="bi bi-pencil"></i></button>
+              <button class="act act-red" [title]="'حذف' | translate"><i class="bi bi-trash"></i></button>
             </div>
           </td>
         </tr>

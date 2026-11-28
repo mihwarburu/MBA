@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { JournalService } from '../../core/services/journal.service';
+import { TranslatePipe } from '../../core/translate.pipe';
 import { JournalEntry, PagedResult } from '../../core/models/journal.model';
 
 @Component({
   selector: 'app-journal-list',
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, TranslatePipe],
   templateUrl: './journal-list.component.html',
   styleUrl: './journal-list.component.scss'
 })

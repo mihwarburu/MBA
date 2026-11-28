@@ -2,12 +2,13 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
-const VENDORS = ['شركة المتحدة للتجارة','مؤسسة الأمل للتوريدات','شركة الخليج للمواد','مؤسسة الرياض للبناء','شركة النور التجارية'];
+const VENDORS =['شركة المتحدة للتجارة','مؤسسة الأمل للتوريدات','شركة الخليج للمواد','مؤسسة الرياض للبناء','شركة النور التجارية'];
 
 @Component({
   selector: 'app-carrier-form',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './carrier-form.component.html',
   styleUrl: './carrier-form.component.scss'
 })

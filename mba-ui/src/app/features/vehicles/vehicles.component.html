@@ -2,35 +2,35 @@
   <div class="page-title-wrap">
     <div class="page-icon"><i class="bi bi-car-front"></i></div>
     <div>
-      <h2>المركبات</h2>
-      <div class="page-sub">إدارة المركبات وأرقام اللوحات</div>
+      <h2>{{ 'السيارات' | translate }}</h2>
+      <div class="page-sub">{{ 'إدارة السيارات وأرقام اللوحات' | translate }}</div>
     </div>
   </div>
-  <button class="btn-primary" (click)="newVehicle()"><i class="bi bi-plus-lg"></i> مركبة جديدة</button>
+  <button class="btn-primary" (click)="newVehicle()"><i class="bi bi-plus-lg"></i> {{ 'سيارة جديدة' | translate }}</button>
 </div>
 
 <div class="filter-bar">
-  <input type="text" placeholder="ابحث برقم اللوحة أو اسم الناقل..."
+  <input type="text" [placeholder]="'ابحث برقم اللوحة أو اسم الناقل...' | translate"
     [value]="search()" (input)="search.set($any($event.target).value)" />
   @if (search()) {
-    <button class="btn-clear" (click)="search.set('')"><i class="bi bi-x-lg"></i></button>
+    <button class="btn-clear" (click)="search.set('')" [title]="'مسح البحث' | translate"><i class="bi bi-x-lg"></i></button>
   }
-  <span class="count-chip">{{ rows().length }} مركبة</span>
+  <span class="count-chip">{{ rows().length }} {{ 'سيارة' | translate }}</span>
 </div>
 
 <div class="table-wrap">
   <table class="data-table">
     <thead>
       <tr>
-        <th>رقم اللوحة</th>
-        <th>الناقل</th>
-        <th>ملاحظات</th>
-        <th class="text-center">الإجراءات</th>
+        <th>{{ 'رقم اللوحة' | translate }}</th>
+        <th>{{ 'الناقل' | translate }}</th>
+        <th>{{ 'ملاحظات' | translate }}</th>
+        <th class="text-center">{{ 'الإجراءات' | translate }}</th>
       </tr>
     </thead>
     <tbody>
       @if (rows().length === 0) {
-        <tr><td colspan="4" class="empty">لا توجد مركبات</td></tr>
+        <tr><td colspan="4" class="empty">{{ 'لا توجد سيارات' | translate }}</td></tr>
       }
       @for (v of rows(); track v.id) {
         <tr class="md-row">
@@ -44,9 +44,9 @@
           <td class="city-cell">{{ v.notes || '—' }}</td>
           <td class="text-center">
             <div class="row-acts">
-              <button class="act act-blue" title="عرض"><i class="bi bi-eye"></i></button>
-              <button class="act act-amber" title="تعديل"><i class="bi bi-pencil"></i></button>
-              <button class="act act-red" title="حذف"><i class="bi bi-trash"></i></button>
+              <button class="act act-blue" [title]="'عرض' | translate"><i class="bi bi-eye"></i></button>
+              <button class="act act-amber" [title]="'تعديل' | translate"><i class="bi bi-pencil"></i></button>
+              <button class="act act-red" [title]="'حذف' | translate"><i class="bi bi-trash"></i></button>
             </div>
           </td>
         </tr>

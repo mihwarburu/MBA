@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 @Component({
   selector: 'app-accounts-hub',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: './accounts-hub.component.html',
   styleUrl: './accounts-hub.component.scss'
 })
@@ -27,10 +28,10 @@ export class AccountsHubComponent {
       ]
     },
     {
-      title: 'النقل والمركبات',
+      title: 'النقل والسيارات',
       items: [
         { label: 'الناقلون',   route: '/carriers' },
-        { label: 'المركبات',   route: '/vehicles' },
+        { label: 'السيارات',   route: '/vehicles' },
       ]
     },
     {

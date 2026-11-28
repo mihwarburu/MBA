@@ -1,27 +1,27 @@
 <div class="page-header">
-  <h2>قيود اليومية</h2>
-  <a routerLink="/journal/new" class="btn-primary">+ قيد جديد</a>
+  <h2>{{ 'قيود اليومية' | translate }}</h2>
+  <a routerLink="/journal/new" class="btn-primary"><i class="bi bi-plus-lg"></i> {{ 'قيد جديد' | translate }}</a>
 </div>
 
 <div class="filter-bar">
-  <input type="date" [(ngModel)]="from" placeholder="من" />
-  <input type="date" [(ngModel)]="to"   placeholder="إلى" />
-  <button class="btn-secondary" (click)="search()">بحث</button>
+  <input type="date" [(ngModel)]="from" [placeholder]="'من' | translate" />
+  <input type="date" [(ngModel)]="to"   [placeholder]="'إلى' | translate" />
+  <button class="btn-secondary" (click)="search()">{{ 'بحث' | translate }}</button>
 </div>
 
-@if (loading()) { <div class="loading">جاري التحميل...</div> }
+@if (loading()) { <div class="loading">{{ 'جاري التحميل...' | translate }}</div> }
 
 @if (result(); as r) {
-  <div class="table-meta">{{ r.total }} قيد — صفحة {{ page }} من {{ r.totalPages }}</div>
+  <div class="table-meta">{{ r.total }} {{ 'قيد' | translate }} — {{ 'صفحة' | translate }} {{ page }} {{ 'من' | translate }} {{ r.totalPages }}</div>
   <div class="table-wrap">
     <table class="data-table">
       <thead>
         <tr>
-          <th>رقم القيد</th>
-          <th>التاريخ</th>
-          <th>البيان</th>
-          <th>مجموع المدين</th>
-          <th>مجموع الدائن</th>
+          <th>{{ 'رقم القيد' | translate }}</th>
+          <th>{{ 'التاريخ' | translate }}</th>
+          <th>{{ 'البيان' | translate }}</th>
+          <th>{{ 'مجموع المدين' | translate }}</th>
+          <th>{{ 'مجموع الدائن' | translate }}</th>
           <th></th>
         </tr>
       </thead>
@@ -34,12 +34,12 @@
             <td class="num">{{ entry.totalDebit | number:'1.2-2' }}</td>
             <td class="num">{{ entry.totalCredit | number:'1.2-2' }}</td>
             <td class="actions">
-              <button class="btn-sm btn-danger" (click)="delete(entry.id)">حذف</button>
+              <button class="btn-sm btn-danger" (click)="delete(entry.id)" [title]="'حذف' | translate"><i class="bi bi-trash"></i></button>
             </td>
           </tr>
         }
         @empty {
-          <tr><td colspan="6" class="empty">لا توجد قيود</td></tr>
+          <tr><td colspan="6" class="empty">{{ 'لا توجد قيود' | translate }}</td></tr>
         }
       </tbody>
     </table>

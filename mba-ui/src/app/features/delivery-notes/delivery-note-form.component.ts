@@ -2,6 +2,7 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 const CUSTOMERS = [
   'شركة الخليج للمقاولات',
@@ -22,7 +23,7 @@ const DESTINATIONS = ['موقع أ - الرياض', 'موقع ب - جدة', 'م�
 
 @Component({
   selector: 'app-delivery-note-form',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './delivery-note-form.component.html',
   styleUrl: './delivery-note-form.component.scss'
 })
@@ -65,7 +66,7 @@ export class DeliveryNoteFormComponent {
   carrierVat  = computed(() => this.carrierTaxed() ? +(this.carrierBeforeTax() * 0.15).toFixed(2) : 0);
   carrierTotal = computed(() => +(this.carrierBeforeTax() + this.carrierVat()).toFixed(2));
 
-  fmt(n: number) { return n.toLocaleString('ar-SA', { minimumFractionDigits: 2 }); }
+  fmt(n: number) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   isValid = computed(() =>
     !!this.customerId() && !!this.plate() && !!this.destination() &&

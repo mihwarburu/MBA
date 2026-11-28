@@ -2,6 +2,7 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 export interface Vendor {
   id: string; name: string; taxId: string; contactInfo: string; city: string; isActive: boolean;
@@ -17,7 +18,7 @@ const MOCK: Vendor[] = [
 
 @Component({
   selector: 'app-vendors',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './vendors.component.html',
   styleUrl: './vendors.component.scss'
 })

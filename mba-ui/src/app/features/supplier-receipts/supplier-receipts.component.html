@@ -1,12 +1,12 @@
 <div class="page-header">
-  <h2>سندات الاستلام من الموردين</h2>
+  <h2>{{ 'سندات الاستلام' | translate }}</h2>
 </div>
 
 <div class="filter-bar">
-  <input type="text" placeholder="رقم السند أو المورد..."
+  <input type="text" [placeholder]="'رقم السند أو المورد...' | translate"
     [value]="search()" (input)="search.set($any($event.target).value)" />
   <select [value]="supplier()" (change)="supplier.set($any($event.target).value)">
-    <option value="">كل الموردين</option>
+    <option value="">{{ 'كل الموردين' | translate }}</option>
     @for (s of suppliers; track s) {
       <option [value]="s">{{ s }}</option>
     }
@@ -15,7 +15,7 @@
   <input type="date" [value]="dateTo()"   (change)="dateTo.set($any($event.target).value)" />
   @if (supplier() || dateFrom() || dateTo() || search()) {
     <button class="btn-clear" (click)="supplier.set(''); dateFrom.set(''); dateTo.set(''); search.set('')">
-      <i class="bi bi-x-lg"></i> مسح الفلتر
+      <i class="bi bi-x-lg"></i> {{ 'مسح الفلتر' | translate }}
     </button>
   }
 </div>
@@ -23,32 +23,32 @@
 @if (supplier()) {
   <div class="supplier-banner">
     <span class="supplier-name">{{ supplier() }}</span>
-    <span class="supplier-total">الإجمالي بعد الضريبة: <strong>{{ fmt(totals().afterTax) }} ر.س</strong></span>
+    <span class="supplier-total">{{ 'الإجمالي بعد الضريبة' | translate }}: <strong>{{ fmt(totals().afterTax) }} <img class="sar" src="symbol.svg" alt="ر.س"></strong></span>
   </div>
 }
 
-<p class="table-meta">{{ rows().length }} سند استلام</p>
+<p class="table-meta">{{ rows().length }} {{ 'سند استلام' | translate }}</p>
 
 <div class="table-wrap">
   <table class="data-table">
     <thead>
       <tr>
-        <th>رقم السند</th>
-        <th>التاريخ</th>
-        <th>المورد</th>
-        <th>الناقل</th>
-        <th>رقم اللوحة</th>
-        <th>نوع المادة</th>
-        <th class="num">الوزن (طن)</th>
-        <th class="num">قبل الضريبة</th>
-        <th class="num">ض.ق.م 15%</th>
-        <th class="num">بعد الضريبة</th>
+        <th>{{ 'رقم السند' | translate }}</th>
+        <th>{{ 'التاريخ' | translate }}</th>
+        <th>{{ 'المورد' | translate }}</th>
+        <th>{{ 'الناقل' | translate }}</th>
+        <th>{{ 'رقم اللوحة' | translate }}</th>
+        <th>{{ 'نوع المادة' | translate }}</th>
+        <th class="num">{{ 'الوزن (طن)' | translate }}</th>
+        <th class="num">{{ 'قبل الضريبة' | translate }}</th>
+        <th class="num">{{ 'ض.ق.م 15%' | translate }}</th>
+        <th class="num">{{ 'بعد الضريبة' | translate }}</th>
         <th></th>
       </tr>
     </thead>
     <tbody>
       @if (rows().length === 0) {
-        <tr><td colspan="11" class="empty">لا توجد سندات</td></tr>
+        <tr><td colspan="11" class="empty">{{ 'لا توجد سندات' | translate }}</td></tr>
       }
       @for (r of rows(); track r.id) {
         <tr>
@@ -64,7 +64,7 @@
           <td class="num bold">{{ fmt(r.afterTax) }}</td>
           <td class="action-col">
             <button class="btn-print" (click)="openPrint(r)">
-              <i class="bi bi-printer"></i> طباعة
+              <i class="bi bi-printer"></i> {{ 'طباعة' | translate }}
             </button>
           </td>
         </tr>
@@ -73,7 +73,7 @@
     @if (rows().length > 0) {
       <tfoot>
         <tr>
-          <td colspan="6" class="total-label">الإجمالي</td>
+          <td colspan="6" class="total-label">{{ 'الإجمالي' | translate }}</td>
           <td class="num bold">{{ fmt(totals().weight, 3) }}</td>
           <td class="num bold">{{ fmt(totals().beforeTax) }}</td>
           <td class="num bold vat-col">{{ fmt(totals().vat) }}</td>
@@ -85,32 +85,31 @@
   </table>
 </div>
 
-<!-- Print Receipt Modal -->
 @if (printReceipt()) {
   <div class="print-overlay" (click)="closePrint()">
     <div class="print-modal" (click)="$event.stopPropagation()">
 
       <div class="receipt-doc" id="receipt-print">
         <div class="receipt-header">
-          <div class="receipt-co-name">شركة المواد الإنشائية المتحدة</div>
-          <div class="receipt-title">سند استلام</div>
+          <div class="receipt-co-name">{{ 'شركة المواد الإنشائية المتحدة' | translate }}</div>
+          <div class="receipt-title">{{ 'سند استلام' | translate }}</div>
           <div class="receipt-meta">
-            <span>رقم السند: <strong class="mono">{{ printReceipt()!.number }}</strong></span>
-            <span>التاريخ: <strong>{{ printReceipt()!.date }}</strong></span>
+            <span>{{ 'رقم السند' | translate }}: <strong class="mono">{{ printReceipt()!.number }}</strong></span>
+            <span>{{ 'التاريخ' | translate }}: <strong>{{ printReceipt()!.date }}</strong></span>
           </div>
         </div>
 
         <div class="receipt-info">
           <div class="info-row">
-            <span class="info-label">المورد</span>
+            <span class="info-label">{{ 'المورد' | translate }}</span>
             <span class="info-value">{{ printReceipt()!.supplier }}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">الناقل</span>
+            <span class="info-label">{{ 'الناقل' | translate }}</span>
             <span class="info-value">{{ printReceipt()!.carrier }}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">رقم اللوحة</span>
+            <span class="info-label">{{ 'رقم اللوحة' | translate }}</span>
             <span class="info-value mono">{{ printReceipt()!.plate }}</span>
           </div>
         </div>
@@ -118,41 +117,41 @@
         <table class="receipt-table">
           <thead>
             <tr>
-              <th>نوع المادة</th>
-              <th>الوزن (طن)</th>
-              <th>السعر قبل الضريبة</th>
-              <th>ض.ق.م (15%)</th>
-              <th>الإجمالي بعد الضريبة</th>
+              <th>{{ 'نوع المادة' | translate }}</th>
+              <th>{{ 'الوزن (طن)' | translate }}</th>
+              <th>{{ 'السعر قبل الضريبة' | translate }}</th>
+              <th>{{ 'ض.ق.م (15%)' | translate }}</th>
+              <th>{{ 'الإجمالي بعد الضريبة' | translate }}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>{{ printReceipt()!.material }}</td>
               <td class="num">{{ fmt(printReceipt()!.weightTons, 3) }}</td>
-              <td class="num">{{ fmt(printReceipt()!.beforeTax) }} ر.س</td>
-              <td class="num">{{ fmt(printReceipt()!.vat) }} ر.س</td>
-              <td class="num">{{ fmt(printReceipt()!.afterTax) }} ر.س</td>
+              <td class="num">{{ fmt(printReceipt()!.beforeTax) }} <img class="sar" src="symbol.svg" alt="ر.س"></td>
+              <td class="num">{{ fmt(printReceipt()!.vat) }} <img class="sar" src="symbol.svg" alt="ر.س"></td>
+              <td class="num">{{ fmt(printReceipt()!.afterTax) }} <img class="sar" src="symbol.svg" alt="ر.س"></td>
             </tr>
           </tbody>
         </table>
 
         <div class="receipt-totals">
-          <div class="totals-row"><span>قبل الضريبة</span><span>{{ fmt(printReceipt()!.beforeTax) }} ر.س</span></div>
-          <div class="totals-row"><span>ضريبة القيمة المضافة (15%)</span><span>{{ fmt(printReceipt()!.vat) }} ر.س</span></div>
-          <div class="totals-row"><span>بعد الضريبة</span><span>{{ fmt(printReceipt()!.afterTax) }} ر.س</span></div>
-          <div class="totals-row total-owed"><span>الإجمالي المستحق للمورد</span><span>{{ fmt(printReceipt()!.afterTax) }} ر.س</span></div>
+          <div class="totals-row"><span>{{ 'قبل الضريبة' | translate }}</span><span>{{ fmt(printReceipt()!.beforeTax) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
+          <div class="totals-row"><span>{{ 'ضريبة القيمة المضافة (15%)' | translate }}</span><span>{{ fmt(printReceipt()!.vat) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
+          <div class="totals-row"><span>{{ 'بعد الضريبة' | translate }}</span><span>{{ fmt(printReceipt()!.afterTax) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
+          <div class="totals-row total-owed"><span>{{ 'الإجمالي المستحق للمورد' | translate }}</span><span>{{ fmt(printReceipt()!.afterTax) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
         </div>
 
         <div class="receipt-signatures">
-          <div class="sig-block"><div class="sig-line"></div><div class="sig-label">المستلم</div></div>
-          <div class="sig-block"><div class="sig-line"></div><div class="sig-label">المدير</div></div>
-          <div class="sig-block"><div class="sig-line"></div><div class="sig-label">المحاسب</div></div>
+          <div class="sig-block"><div class="sig-line"></div><div class="sig-label">{{ 'المستلم' | translate }}</div></div>
+          <div class="sig-block"><div class="sig-line"></div><div class="sig-label">{{ 'المدير' | translate }}</div></div>
+          <div class="sig-block"><div class="sig-line"></div><div class="sig-label">{{ 'المحاسب' | translate }}</div></div>
         </div>
       </div>
 
       <div class="modal-actions no-print">
-        <button class="btn-primary" (click)="doPrint()"><i class="bi bi-printer"></i> طباعة</button>
-        <button class="btn-secondary" (click)="closePrint()">إغلاق</button>
+        <button class="btn-primary" (click)="doPrint()"><i class="bi bi-printer"></i> {{ 'طباعة' | translate }}</button>
+        <button class="btn-secondary" (click)="closePrint()">{{ 'إغلاق' | translate }}</button>
       </div>
     </div>
   </div>

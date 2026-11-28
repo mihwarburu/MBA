@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 @Component({
   selector: 'app-receivables',
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './receivables.component.html',
   styleUrl: './receivables.component.scss'
 })

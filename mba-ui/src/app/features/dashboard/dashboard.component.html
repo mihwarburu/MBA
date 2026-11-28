@@ -1,16 +1,16 @@
 <div class="dashboard">
-  <h2 class="section-title">اختصارات</h2>
+  <h2 class="section-title">{{ 'اختصارات' | translate }}</h2>
   <div class="shortcuts-grid">
     @for (s of shortcuts; track s.label) {
       @if (s.route) {
         <a class="shortcut-tile" [routerLink]="s.route">
           <i class="bi {{ s.icon }} tile-icon"></i>
-          <span>{{ s.label }}</span>
+          <span>{{ s.label | translate }}</span>
         </a>
       } @else {
         <div class="shortcut-tile">
           <i class="bi {{ s.icon }} tile-icon"></i>
-          <span>{{ s.label }}</span>
+          <span>{{ s.label | translate }}</span>
         </div>
       }
     }

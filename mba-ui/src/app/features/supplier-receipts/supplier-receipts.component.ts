@@ -1,6 +1,7 @@
 import { Component, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 export interface SupplierReceipt {
   id: string;
@@ -30,7 +31,7 @@ const SUPPLIERS = [...new Set(MOCK.map(r => r.supplier))];
 
 @Component({
   selector: 'app-supplier-receipts',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './supplier-receipts.component.html',
   styleUrl: './supplier-receipts.component.scss'
 })
@@ -59,7 +60,7 @@ export class SupplierReceiptsComponent {
     afterTax:  this.rows().reduce((s, r) => s + r.afterTax, 0),
   }));
 
-  fmt(n: number, d = 2) { return n.toLocaleString('ar-SA', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  fmt(n: number, d = 2) { return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   openPrint(r: SupplierReceipt) { this.printReceipt.set(r); }
   closePrint() { this.printReceipt.set(null); }
   doPrint() { window.print(); }

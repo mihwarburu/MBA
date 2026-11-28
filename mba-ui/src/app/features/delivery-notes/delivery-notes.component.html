@@ -1,33 +1,33 @@
 <div class="page-header">
-  <h2>وصول التسليم للعملاء</h2>
+  <h2>{{ 'سندات التسليم' | translate }}</h2>
   <button class="btn-primary" (click)="newNote()">
     <i class="bi bi-plus-lg"></i>
-    وصل تسليم جديد
+    {{ 'سند تسليم جديد' | translate }}
   </button>
 </div>
 
 <div class="filter-bar">
-  <input type="text" placeholder="رقم الوصل أو العميل أو اللوحة..."
+  <input type="text" [placeholder]="'رقم السند أو العميل أو اللوحة...' | translate"
     [value]="search()" (input)="search.set($any($event.target).value)" />
   <select [value]="status()" (change)="status.set($any($event.target).value)">
-    <option value="">كل الحالات</option>
-    <option value="مطابق">مطابق</option>
-    <option value="بانتظار الأصل">بانتظار الأصل</option>
+    <option value="">{{ 'كل الحالات' | translate }}</option>
+    <option value="مطابق">{{ 'مطابق' | translate }}</option>
+    <option value="بانتظار الأصل">{{ 'بانتظار الأصل' | translate }}</option>
   </select>
   <input type="date" [value]="dateFrom()" (change)="dateFrom.set($any($event.target).value)" />
   <input type="date" [value]="dateTo()"   (change)="dateTo.set($any($event.target).value)" />
   @if (search() || status() || dateFrom() || dateTo()) {
     <button class="btn-clear"
       (click)="search.set(''); status.set(''); dateFrom.set(''); dateTo.set('')">
-      <i class="bi bi-x-lg"></i> مسح
+      <i class="bi bi-x-lg"></i> {{ 'مسح' | translate }}
     </button>
   }
 </div>
 
 @if (rows().length > 0) {
   <div class="grand-total-strip">
-    <span>الإجمالي الكلي ({{ rows().length }} وصل):</span>
-    <strong>{{ fmt(grandTotal()) }} ر.س</strong>
+    <span>{{ 'الإجمالي الكلي' | translate }} ({{ rows().length }} {{ 'سند' | translate }}):</span>
+    <strong>{{ fmt(grandTotal()) }} <img class="sar" src="symbol.svg" alt="ر.س"></strong>
   </div>
 }
 
@@ -35,20 +35,20 @@
   <table class="data-table">
     <thead>
       <tr>
-        <th>رقم الوصل</th>
-        <th>التاريخ</th>
-        <th>العميل</th>
-        <th>الناقل</th>
-        <th>رقم اللوحة</th>
-        <th class="num">الكمية (م³)</th>
-        <th class="num">الإجمالي شامل الضريبة</th>
-        <th>الحالة</th>
+        <th>{{ 'رقم السند' | translate }}</th>
+        <th>{{ 'التاريخ' | translate }}</th>
+        <th>{{ 'العميل' | translate }}</th>
+        <th>{{ 'الناقل' | translate }}</th>
+        <th>{{ 'رقم اللوحة' | translate }}</th>
+        <th class="num">{{ 'الكمية (م³)' | translate }}</th>
+        <th class="num">{{ 'الإجمالي شامل الضريبة' | translate }}</th>
+        <th>{{ 'الحالة' | translate }}</th>
         <th></th>
       </tr>
     </thead>
     <tbody>
       @if (rows().length === 0) {
-        <tr><td colspan="9" class="empty">لا توجد وصولات</td></tr>
+        <tr><td colspan="9" class="empty">{{ 'لا توجد سندات' | translate }}</td></tr>
       }
       @for (n of rows(); track n.id) {
         <tr>
@@ -58,10 +58,10 @@
           <td>{{ n.carrier }}</td>
           <td><span class="mono plate">{{ n.plate }}</span></td>
           <td class="num">{{ n.qtyM3 }}</td>
-          <td class="num bold">{{ fmt(n.totalAfterTax) }} ر.س</td>
-          <td><span class="badge {{ statusClass(n.status) }}">{{ n.status }}</span></td>
+          <td class="num bold">{{ fmt(n.totalAfterTax) }} <img class="sar" src="symbol.svg" alt="ر.س"></td>
+          <td><span class="badge {{ statusClass(n.status) }}">{{ n.status | translate }}</span></td>
           <td class="action-col">
-            <button class="btn-view"><i class="bi bi-eye"></i> عرض</button>
+            <button class="btn-view"><i class="bi bi-eye"></i> {{ 'عرض' | translate }}</button>
           </td>
         </tr>
       }

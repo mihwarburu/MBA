@@ -19,25 +19,25 @@
         <a class="sidebar-link has-submenu" [class.active]="open() === 'accounts'"
              (click)="toggle('accounts')" routerLink="/accounts-hub" title="الحسابات">
           <i class="bi bi-calculator icon"></i>
-          <span class="link-text">الحسابات</span>
+          <span class="link-text">{{ t('الحسابات') }}</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
         </a>
         <div class="sidebar-submenu">
           <a class="sidebar-link sidebar-sublink" routerLink="/payables" routerLinkActive="active"
              [routerLinkActiveOptions]="{exact:true}" title="حسابات الموردين">
             <i class="bi bi-arrow-left icon"></i>
-            <span class="link-text">حسابات الموردين</span>
+            <span class="link-text">{{ t('حسابات الموردين') }}</span>
           </a>
           <div class="sidebar-mini-divider"></div>
           <a class="sidebar-link sidebar-sublink" routerLink="/receivables" routerLinkActive="active"
              [routerLinkActiveOptions]="{exact:true}" title="حسابات العملاء">
             <i class="bi bi-arrow-right icon"></i>
-            <span class="link-text">حسابات العملاء</span>
+            <span class="link-text">{{ t('حسابات العملاء') }}</span>
           </a>
           <div class="sidebar-mini-divider"></div>
           <div class="sidebar-link sidebar-sublink" title="التقارير والقوائم المالية">
             <i class="bi bi-file-earmark-bar-graph icon"></i>
-            <span class="link-text">التقارير والقوائم المالية</span>
+            <span class="link-text">{{ t('التقارير والقوائم المالية') }}</span>
           </div>
         </div>
       </div>
@@ -47,23 +47,23 @@
         <a class="sidebar-link has-submenu" [class.active]="open() === 'purchases'"
              (click)="toggle('purchases')" routerLink="/purchases" title="المشتريات">
           <i class="bi bi-bag icon"></i>
-          <span class="link-text">المشتريات</span>
+          <span class="link-text">{{ t('المشتريات') }}</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
         </a>
         <div class="sidebar-submenu">
           <a class="sidebar-link sidebar-sublink" routerLink="/purchases" routerLinkActive="active"
              [routerLinkActiveOptions]="{exact:true}" title="نظرة عامة">
             <i class="bi bi-grid icon"></i>
-            <span class="link-text">نظرة عامة</span>
+            <span class="link-text">{{ t('نظرة عامة') }}</span>
           </a>
           <a class="sidebar-link sidebar-sublink" routerLink="/supplier-receipts" routerLinkActive="active" title="سندات الاستلام">
             <i class="bi bi-box-seam icon"></i>
-            <span class="link-text">سندات الاستلام</span>
+            <span class="link-text">{{ t('سندات الاستلام') }}</span>
           </a>
           <div class="sidebar-mini-divider"></div>
           <a class="sidebar-link sidebar-sublink" routerLink="/vendors" routerLinkActive="active" title="الموردون">
             <i class="bi bi-shop icon"></i>
-            <span class="link-text">الموردون</span>
+            <span class="link-text">{{ t('الموردون') }}</span>
           </a>
         </div>
       </div>
@@ -73,22 +73,22 @@
         <a class="sidebar-link has-submenu" [class.active]="open() === 'sales'"
              (click)="toggle('sales')" routerLink="/sales" title="المبيعات">
           <i class="bi bi-shop icon"></i>
-          <span class="link-text">المبيعات</span>
+          <span class="link-text">{{ t('المبيعات') }}</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
         </a>
         <div class="sidebar-submenu">
           <a class="sidebar-link sidebar-sublink" routerLink="/sales" routerLinkActive="active"
              [routerLinkActiveOptions]="{exact:true}" title="نظرة عامة">
             <i class="bi bi-grid icon"></i>
-            <span class="link-text">نظرة عامة</span>
+            <span class="link-text">{{ t('نظرة عامة') }}</span>
           </a>
-          <a class="sidebar-link sidebar-sublink" routerLink="/delivery-notes" routerLinkActive="active" title="وصول التسليم">
+          <a class="sidebar-link sidebar-sublink" routerLink="/delivery-notes" routerLinkActive="active" title="سندات التسليم">
             <i class="bi bi-truck icon"></i>
-            <span class="link-text">وصول التسليم</span>
+            <span class="link-text">{{ t('سندات التسليم') }}</span>
           </a>
-          <a class="sidebar-link sidebar-sublink" routerLink="/delivery-notes/new" routerLinkActive="active" title="وصل تسليم جديد">
+          <a class="sidebar-link sidebar-sublink" routerLink="/delivery-notes/new" routerLinkActive="active" title="سند تسليم جديد">
             <i class="bi bi-plus-circle icon"></i>
-            <span class="link-text">وصل جديد</span>
+            <span class="link-text">{{ t('سند تسليم جديد') }}</span>
           </a>
           <div class="sidebar-mini-divider"></div>
         </div>
@@ -97,42 +97,43 @@
       <!-- المخزون -->
       <div class="sidebar-link" title="المخزون">
         <i class="bi bi-boxes icon"></i>
-        <span class="link-text">المخزون</span>
+        <span class="link-text">{{ t('المخزون') }}</span>
       </div>
 
       <!-- الأصول -->
       <div class="sidebar-link" title="الأصول">
         <i class="bi bi-building icon"></i>
-        <span class="link-text">الأصول</span>
+        <span class="link-text">{{ t('الأصول') }}</span>
       </div>
 
       <!-- الموارد البشرية -->
       <div class="sidebar-link" title="الموارد البشرية">
         <i class="bi bi-people icon"></i>
-        <span class="link-text">الموارد البشرية</span>
+        <span class="link-text">{{ t('الموارد البشرية') }}</span>
       </div>
 
       <!-- المشاريع -->
       <div class="sidebar-link" title="المشاريع">
         <i class="bi bi-kanban icon"></i>
-        <span class="link-text">المشاريع</span>
+        <span class="link-text">{{ t('المشاريع') }}</span>
       </div>
 
       <!-- المستخدمين -->
       <div class="sidebar-link" title="المستخدمين">
         <i class="bi bi-person-gear icon"></i>
-        <span class="link-text">المستخدمين</span>
+        <span class="link-text">{{ t('المستخدمين') }}</span>
       </div>
 
     </div>
 
     <div class="sidebar-footer">
       <button class="sidebar-link sidebar-toggle-btn" (click)="toggleSidebar()"
-              [title]="collapsed() ? 'توسيع القائمة' : 'طي القائمة'">
+              [title]="collapsed() ? 'توسيع القائمة' : 'طي القائمة'"
+              [attr.aria-label]="collapsed() ? 'توسيع القائمة' : 'طي القائمة'">
         <i class="bi icon"
            [class.bi-chevron-double-right]="!collapsed()"
            [class.bi-chevron-double-left]="collapsed()"></i>
-        <span class="link-text">طي القائمة</span>
+        <span class="link-text">{{ t(collapsed() ? 'توسيع القائمة' : 'طي القائمة') }}</span>
       </button>
     </div>
 
@@ -141,7 +142,7 @@
   <div class="content-area">
 
     <header class="topbar">
-      <span class="topbar-title">{{ pageTitle() }}</span>
+      <span class="topbar-title">{{ t(pageTitle()) }}</span>
 
       <div class="topbar-actions">
         <button class="topbar-btn topbar-logout" title="تسجيل الخروج">
@@ -155,7 +156,8 @@
 
         <div class="topbar-divider"></div>
 
-        <button class="topbar-btn" title="تغيير اللغة">
+        <button class="topbar-btn" (click)="toggleLang()"
+                [title]="lang() === 'ar' ? 'English' : 'عربي'">
           <i class="bi bi-translate"></i>
         </button>
 

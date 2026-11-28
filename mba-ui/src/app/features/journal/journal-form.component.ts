@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { JournalService } from '../../core/services/journal.service';
+import { TranslatePipe } from '../../core/translate.pipe';
 import { AccountService } from '../../core/services/account.service';
 import { AccountNode } from '../../core/models/account.model';
 import { SaveJournalEntryLine } from '../../core/models/journal.model';
 
 @Component({
   selector: 'app-journal-form',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './journal-form.component.html',
   styleUrl: './journal-form.component.scss'
 })

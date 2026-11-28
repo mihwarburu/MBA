@@ -1,10 +1,10 @@
 <div class="page-header">
-  <h2>شجرة الحسابات</h2>
-  <button class="btn-primary" (click)="openNew()">+ حساب جديد</button>
+  <h2>{{ 'شجرة الحسابات' | translate }}</h2>
+  <button class="btn-primary" (click)="openNew()"><i class="bi bi-plus-lg"></i> {{ 'حساب جديد' | translate }}</button>
 </div>
 
 @if (loading()) {
-  <div class="loading">جاري التحميل...</div>
+  <div class="loading">{{ 'جاري التحميل...' | translate }}</div>
 }
 @if (error()) {
   <div class="error-msg">{{ error() }}</div>
@@ -20,7 +20,7 @@
       <li class="tree-item">
         <div class="tree-row">
           @if (node.children.length) {
-            <button class="chevron-btn" (click)="toggle(node.id)" [class.expanded]="isExpanded(node.id)" title="توسيع / طي">
+            <button class="chevron-btn" (click)="toggle(node.id)" [class.expanded]="isExpanded(node.id)" [title]="'توسيع / طي' | translate">
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           } @else {
@@ -30,13 +30,13 @@
           <span class="node-name" [class.has-children]="node.children.length" (click)="node.children.length ? toggle(node.id) : null">{{ node.nameAr }}</span>
           <span class="type-badge type-{{ node.accountType.toLowerCase() }}">{{ node.accountTypeName }}</span>
           @if (node.openingBalance !== 0) {
-            <span class="ob-badge">{{ node.openingBalance | number:'1.2-2' }}</span>
+            <span class="ob-badge">{{ node.openingBalance | number:'1.2-2' }} <img class="sar" src="symbol.svg" alt="ر.س"></span>
           }
           <div class="row-actions">
-            <button class="btn-sm" (click)="openNew(node)" title="إضافة حساب فرعي">+</button>
-            <button class="btn-sm" (click)="edit(node)" title="تعديل">✏️</button>
+            <button class="btn-sm" (click)="openNew(node)" [title]="'إضافة حساب فرعي' | translate"><i class="bi bi-plus-lg"></i></button>
+            <button class="btn-sm" (click)="edit(node)" [title]="'تعديل' | translate"><i class="bi bi-pencil"></i></button>
             @if (node.isLeaf) {
-              <button class="btn-sm btn-danger" (click)="delete(node.id)" title="حذف">🗑️</button>
+              <button class="btn-sm btn-danger" (click)="delete(node.id)" [title]="'حذف' | translate"><i class="bi bi-trash"></i></button>
             }
           </div>
         </div>
@@ -52,8 +52,8 @@
   <div class="modal-overlay" (click)="showForm.set(false)">
     <div class="modal-box" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h3>{{ form.id ? 'تعديل حساب' : 'حساب جديد' }}</h3>
-        <button class="close-btn" (click)="showForm.set(false)">✕</button>
+        <h3>{{ (form.id ? 'تعديل حساب' : 'حساب جديد') | translate }}</h3>
+        <button class="close-btn" (click)="showForm.set(false)"><i class="bi bi-x-lg"></i></button>
       </div>
 
       @if (formError()) {
@@ -62,48 +62,48 @@
 
       <div class="form-grid">
         <div class="form-group">
-          <label>الكود *</label>
-          <input [(ngModel)]="form.code" placeholder="مثال: 1101" />
+          <label>{{ 'الكود' | translate }} *</label>
+          <input [(ngModel)]="form.code" [placeholder]="'مثال: 1101' | translate" />
         </div>
         <div class="form-group">
-          <label>نوع الحساب *</label>
+          <label>{{ 'نوع الحساب *' | translate }}</label>
           <select [(ngModel)]="form.accountType">
             @for (t of types; track t) {
-              <option [value]="t">{{ typeLabels[t] }}</option>
+              <option [value]="t">{{ typeLabels[t] | translate }}</option>
             }
           </select>
         </div>
         <div class="form-group full">
-          <label>الاسم بالعربي *</label>
-          <input [(ngModel)]="form.nameAr" placeholder="اسم الحساب بالعربي" />
+          <label>{{ 'الاسم بالعربي *' | translate }}</label>
+          <input [(ngModel)]="form.nameAr" [placeholder]="'اسم الحساب بالعربي' | translate" />
         </div>
         <div class="form-group full">
-          <label>الاسم بالإنجليزي</label>
+          <label>{{ 'الاسم بالإنجليزي' | translate }}</label>
           <input [(ngModel)]="form.nameEn" placeholder="Account name in English" />
         </div>
         <div class="form-group">
-          <label>الحساب الرئيسي</label>
+          <label>{{ 'الحساب الرئيسي' | translate }}</label>
           <select [(ngModel)]="form.parentId">
-            <option [value]="null">— بدون —</option>
+            <option [value]="null">{{ '— بدون —' | translate }}</option>
             @for (a of flat(); track a.id) {
               <option [value]="a.id">{{ a.code }} — {{ a.nameAr }}</option>
             }
           </select>
         </div>
         <div class="form-group">
-          <label>الرصيد الافتتاحي</label>
+          <label>{{ 'الرصيد الافتتاحي' | translate }}</label>
           <input type="number" [(ngModel)]="form.openingBalance" />
         </div>
         <div class="form-group full">
-          <label>ملاحظات</label>
+          <label>{{ 'ملاحظات' | translate }}</label>
           <textarea [(ngModel)]="form.notes" rows="2"></textarea>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button class="btn-secondary" (click)="showForm.set(false)">إلغاء</button>
+        <button class="btn-secondary" (click)="showForm.set(false)">{{ 'إلغاء' | translate }}</button>
         <button class="btn-primary" (click)="save()" [disabled]="saving()">
-          {{ saving() ? 'جاري الحفظ...' : 'حفظ' }}
+          {{ (saving() ? 'جاري الحفظ...' : 'حفظ') | translate }}
         </button>
       </div>
     </div>

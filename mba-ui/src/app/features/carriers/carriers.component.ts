@@ -2,6 +2,7 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 export interface Carrier {
   id: string; name: string; nationalId: string; contactInfo: string; city: string; linkedVendor: string; isActive: boolean;
@@ -16,7 +17,7 @@ const MOCK: Carrier[] = [
 
 @Component({
   selector: 'app-carriers',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './carriers.component.html',
   styleUrl: './carriers.component.scss'
 })

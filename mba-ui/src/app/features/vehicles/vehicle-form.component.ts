@@ -2,12 +2,13 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
-const CARRIERS = ['محمد العمري','سعد الغامدي','خالد المطيري','فهد الشهري'];
+const CARRIERS =['محمد العمري','سعد الغامدي','خالد المطيري','فهد الشهري'];
 
 @Component({
   selector: 'app-vehicle-form',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './vehicle-form.component.html',
   styleUrl: './vehicle-form.component.scss'
 })

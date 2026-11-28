@@ -1,49 +1,48 @@
 @if (saved()) {
-  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> تم حفظ وصل التسليم بنجاح</div>
+  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> {{ 'تم حفظ سند التسليم بنجاح' | translate }}</div>
 }
 
 <div class="page-header">
   <div class="page-title-group">
-    <button class="btn-back" (click)="cancel()"><i class="bi bi-arrow-right"></i></button>
-    <h2>وصل تسليم جديد</h2>
+    <button class="btn-back" (click)="cancel()" [attr.aria-label]="'رجوع' | translate" [title]="'رجوع' | translate"><i class="bi bi-arrow-right"></i></button>
+    <h2>{{ 'سند تسليم جديد' | translate }}</h2>
   </div>
   <div class="header-actions">
-    <button class="btn-secondary" (click)="cancel()">إلغاء</button>
+    <button class="btn-secondary" (click)="cancel()">{{ 'إلغاء' | translate }}</button>
     <button class="btn-primary" [disabled]="!isValid()" (click)="save()">
-      <i class="bi bi-floppy"></i> حفظ الوصل
+      <i class="bi bi-floppy"></i> {{ 'حفظ السند' | translate }}
     </button>
   </div>
 </div>
 
 <div class="form-grid">
 
-  <!-- Card 1: بيانات الوصل -->
   <div class="form-card">
-    <div class="card-header"><i class="bi bi-file-earmark-text"></i> بيانات الوصل</div>
+    <div class="card-header"><i class="bi bi-file-earmark-text"></i> {{ 'بيانات السند' | translate }}</div>
     <div class="card-body">
       <div class="field-row">
         <div class="field">
-          <label>رقم الوصل</label>
-          <input type="text" [value]="invoiceNumber()" (input)="invoiceNumber.set($any($event.target).value)" />
+          <label for="invoiceNumber">{{ 'رقم السند' | translate }}</label>
+          <input id="invoiceNumber" type="text" [value]="invoiceNumber()" (input)="invoiceNumber.set($any($event.target).value)" placeholder="DN-0001" />
         </div>
         <div class="field">
-          <label>التاريخ</label>
-          <input type="date" [value]="invoiceDate()" (input)="invoiceDate.set($any($event.target).value)" />
+          <label for="invoiceDate">{{ 'التاريخ' | translate }}</label>
+          <input id="invoiceDate" type="date" [value]="invoiceDate()" (input)="invoiceDate.set($any($event.target).value)" />
         </div>
       </div>
       <div class="field">
-        <label>العميل <span class="req">*</span></label>
-        <select [value]="customerId()" (change)="customerId.set($any($event.target).value)">
-          <option value="">— اختر العميل —</option>
+        <label for="customerId">{{ 'العميل' | translate }} <span class="req">*</span></label>
+        <select id="customerId" [value]="customerId()" (change)="customerId.set($any($event.target).value)">
+          <option value="">{{ '— اختر العميل —' | translate }}</option>
           @for (c of customers; track c) {
             <option [value]="c">{{ c }}</option>
           }
         </select>
       </div>
       <div class="field">
-        <label>الوجهة <span class="req">*</span></label>
-        <select [value]="destination()" (change)="destination.set($any($event.target).value)">
-          <option value="">— اختر الوجهة —</option>
+        <label for="destination">{{ 'الوجهة' | translate }} <span class="req">*</span></label>
+        <select id="destination" [value]="destination()" (change)="destination.set($any($event.target).value)">
+          <option value="">{{ '— اختر الوجهة —' | translate }}</option>
           @for (d of destinations; track d) {
             <option [value]="d">{{ d }}</option>
           }
@@ -52,55 +51,53 @@
     </div>
   </div>
 
-  <!-- Card 2: بيانات النقل -->
   <div class="form-card">
-    <div class="card-header"><i class="bi bi-truck"></i> بيانات النقل</div>
+    <div class="card-header"><i class="bi bi-truck"></i> {{ 'بيانات النقل' | translate }}</div>
     <div class="card-body">
       <div class="field-row">
         <div class="field">
-          <label>رقم اللوحة <span class="req">*</span></label>
-          <input type="text" placeholder="أ ب ج 1234"
+          <label for="plate">{{ 'رقم اللوحة' | translate }} <span class="req">*</span></label>
+          <input id="plate" type="text" [placeholder]="'أ ب ج 1234' | translate"
             [value]="plate()" (input)="onPlateChange($any($event.target).value)" />
           @if (plate() && !carrier()) {
-            <span class="field-hint">لوحة غير معروفة — سيُنشأ ناقل جديد</span>
+            <span class="field-hint">{{ 'لوحة غير معروفة — سيُنشأ ناقل جديد' | translate }}</span>
           }
         </div>
         <div class="field">
-          <label>الناقل</label>
-          <input type="text" placeholder="يُملأ تلقائياً من اللوحة"
+          <label for="carrier">{{ 'الناقل' | translate }}</label>
+          <input id="carrier" type="text" [placeholder]="'يُملأ تلقائياً من اللوحة' | translate"
             [value]="carrier()" (input)="carrier.set($any($event.target).value)" />
         </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label>الكمية (م³) <span class="req">*</span></label>
-          <input type="number" min="0" step="0.5" placeholder="0.00"
+          <label for="quantity">{{ 'الكمية (م³)' | translate }} <span class="req">*</span></label>
+          <input id="quantity" type="number" min="0" step="0.5" placeholder="0.00"
             [value]="quantity() ?? ''" (input)="quantity.set(+$any($event.target).value || null)" />
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Card 3: التسعير -->
   <div class="form-card">
-    <div class="card-header"><i class="bi bi-currency-dollar"></i> التسعير</div>
+    <div class="card-header"><i class="bi bi-currency-dollar"></i> {{ 'التسعير' | translate }}</div>
     <div class="card-body">
       <div class="field-row">
         <div class="field">
-          <label>سعر البيع للعميل (ر.س/م³) <span class="req">*</span></label>
-          <input type="number" min="0" step="1" placeholder="0.00"
+          <label for="salePrice">{{ 'سعر البيع للعميل (ر.س/م³)' | translate }} <span class="req">*</span></label>
+          <input id="salePrice" type="number" min="0" step="1" placeholder="0.00"
             [value]="salePrice() ?? ''" (input)="salePrice.set(+$any($event.target).value || null)" />
         </div>
         <div class="field">
-          <label>سعر النقل للناقل (ر.س/م³) <span class="req">*</span></label>
-          <input type="number" min="0" step="1" placeholder="0.00"
+          <label for="carryPrice">{{ 'سعر النقل للناقل (ر.س/م³)' | translate }} <span class="req">*</span></label>
+          <input id="carryPrice" type="number" min="0" step="1" placeholder="0.00"
             [value]="carryPrice() ?? ''" (input)="carryPrice.set(+$any($event.target).value || null)" />
         </div>
       </div>
       <div class="toggle-row">
         <label class="toggle-label">
           <input type="checkbox" [checked]="carrierTaxed()" (change)="carrierTaxed.set($any($event.target).checked)" />
-          احتساب ضريبة القيمة المضافة على فاتورة الناقل
+          {{ 'احتساب ضريبة القيمة المضافة على فاتورة الناقل' | translate }}
         </label>
       </div>
     </div>
@@ -108,28 +105,27 @@
 
 </div>
 
-<!-- Live Preview Cards -->
 @if ((quantity() ?? 0) > 0 && ((salePrice() ?? 0) > 0 || (carryPrice() ?? 0) > 0)) {
   <div class="preview-section">
-    <h3 class="preview-title"><i class="bi bi-calculator"></i> معاينة الفواتير</h3>
+    <h3 class="preview-title"><i class="bi bi-calculator"></i> {{ 'معاينة الفواتير' | translate }}</h3>
     <div class="preview-grid">
 
       <div class="preview-card client-card">
-        <div class="preview-card-header">فاتورة العميل</div>
-        <div class="preview-row"><span>قبل الضريبة</span><span>{{ fmt(clientBeforeTax()) }} ر.س</span></div>
-        <div class="preview-row"><span>ضريبة القيمة المضافة (15%)</span><span>{{ fmt(clientVat()) }} ر.س</span></div>
-        <div class="preview-row total-row"><span>الإجمالي المستحق</span><strong>{{ fmt(clientTotal()) }} ر.س</strong></div>
+        <div class="preview-card-header">{{ 'فاتورة العميل' | translate }}</div>
+        <div class="preview-row"><span>{{ 'قبل الضريبة' | translate }}</span><span>{{ fmt(clientBeforeTax()) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
+        <div class="preview-row"><span>{{ 'ضريبة القيمة المضافة (15%)' | translate }}</span><span>{{ fmt(clientVat()) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
+        <div class="preview-row total-row"><span>{{ 'الإجمالي المستحق' | translate }}</span><strong>{{ fmt(clientTotal()) }} <img class="sar" src="symbol.svg" alt="ر.س"></strong></div>
       </div>
 
       <div class="preview-card carrier-card">
-        <div class="preview-card-header">فاتورة الناقل</div>
-        <div class="preview-row"><span>قبل الضريبة</span><span>{{ fmt(carrierBeforeTax()) }} ر.س</span></div>
+        <div class="preview-card-header">{{ 'فاتورة الناقل' | translate }}</div>
+        <div class="preview-row"><span>{{ 'قبل الضريبة' | translate }}</span><span>{{ fmt(carrierBeforeTax()) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
         @if (carrierTaxed()) {
-          <div class="preview-row"><span>ضريبة القيمة المضافة (15%)</span><span>{{ fmt(carrierVat()) }} ر.س</span></div>
+          <div class="preview-row"><span>{{ 'ضريبة القيمة المضافة (15%)' | translate }}</span><span>{{ fmt(carrierVat()) }} <img class="sar" src="symbol.svg" alt="ر.س"></span></div>
         } @else {
-          <div class="preview-row muted"><span>بدون ضريبة</span><span>—</span></div>
+          <div class="preview-row muted"><span>{{ 'بدون ضريبة' | translate }}</span><span>—</span></div>
         }
-        <div class="preview-row total-row"><span>الإجمالي المستحق</span><strong>{{ fmt(carrierTotal()) }} ر.س</strong></div>
+        <div class="preview-row total-row"><span>{{ 'الإجمالي المستحق' | translate }}</span><strong>{{ fmt(carrierTotal()) }} <img class="sar" src="symbol.svg" alt="ر.س"></strong></div>
       </div>
 
     </div>

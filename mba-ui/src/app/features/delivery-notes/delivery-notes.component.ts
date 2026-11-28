@@ -2,6 +2,7 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 export type NoteStatus = 'مطابق' | 'بانتظار الأصل';
 
@@ -32,7 +33,7 @@ const MOCK: DeliveryNote[] = [
 
 @Component({
   selector: 'app-delivery-notes',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './delivery-notes.component.html',
   styleUrl: './delivery-notes.component.scss'
 })
@@ -55,7 +56,7 @@ export class DeliveryNotesComponent {
 
   grandTotal = computed(() => this.rows().reduce((s, n) => s + n.totalAfterTax, 0));
 
-  fmt(n: number) { return n.toLocaleString('ar-SA', { minimumFractionDigits: 2 }); }
+  fmt(n: number) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   statusClass(s: NoteStatus) { return s === 'مطابق' ? 'badge-matched' : 'badge-pending'; }
   newNote() { this.router.navigate(['/delivery-notes/new']); }
 }

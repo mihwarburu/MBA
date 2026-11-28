@@ -2,6 +2,7 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 interface PaymentVoucher {
   id: string;
@@ -28,7 +29,7 @@ const VOUCHERS: PaymentVoucher[] = [
 
 @Component({
   selector: 'app-payment-vouchers',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './payment-vouchers.component.html',
   styleUrl: './payment-vouchers.component.scss'
 })
@@ -53,7 +54,7 @@ export class PaymentVouchersComponent {
   }
 
   formatAmount(n: number) {
-    return n.toLocaleString('ar-SA', { minimumFractionDigits: 2 });
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   newVoucher() { this.router.navigate(['/payment-vouchers/new']); }

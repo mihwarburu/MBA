@@ -1,48 +1,48 @@
 <div class="page-header">
-  <h2>سندات القبض والصرف</h2>
+  <h2>{{ 'سندات القبض والصرف' | translate }}</h2>
   <button class="btn-primary" (click)="newVoucher()">
     <i class="bi bi-plus-lg"></i>
-    إضافة سند
+    {{ 'إضافة سند' | translate }}
   </button>
 </div>
 
 <div class="filter-bar">
-  <input type="text" placeholder="رقم السند أو الطرف..." [ngModel]="search()" (ngModelChange)="search.set($event)" />
+  <input type="text" [placeholder]="'رقم السند أو الطرف...' | translate" [ngModel]="search()" (ngModelChange)="search.set($event)" />
   <select [ngModel]="typeFilter()" (ngModelChange)="typeFilter.set($event)">
-    <option value="">كل الأنواع</option>
-    <option value="دفع">دفع</option>
-    <option value="قبض">قبض</option>
+    <option value="">{{ 'كل الأنواع' | translate }}</option>
+    <option value="دفع">{{ 'دفع' | translate }}</option>
+    <option value="قبض">{{ 'قبض' | translate }}</option>
   </select>
 </div>
 
-<p class="table-meta">{{ rows().length }} سند</p>
+<p class="table-meta">{{ rows().length }} {{ 'سند' | translate }}</p>
 
 <div class="table-wrap">
   <table class="data-table">
     <thead>
       <tr>
-        <th>رقم السند</th>
-        <th>الحالة</th>
-        <th>النوع</th>
-        <th>التاريخ</th>
-        <th>الطرف المعني</th>
-        <th>طريقة الدفع</th>
-        <th class="num">المبلغ (ر.س)</th>
+        <th>{{ 'رقم السند' | translate }}</th>
+        <th>{{ 'الحالة' | translate }}</th>
+        <th>{{ 'النوع' | translate }}</th>
+        <th>{{ 'التاريخ' | translate }}</th>
+        <th>{{ 'الطرف المعني' | translate }}</th>
+        <th>{{ 'طريقة الدفع' | translate }}</th>
+        <th class="num">{{ 'المبلغ' | translate }} <img class="sar" src="symbol.svg" alt="ر.س"></th>
       </tr>
     </thead>
     <tbody>
       @if (rows().length === 0) {
-        <tr><td colspan="7" class="empty">لا توجد سندات</td></tr>
+        <tr><td colspan="7" class="empty">{{ 'لا توجد سندات' | translate }}</td></tr>
       }
       @for (v of rows(); track v.id) {
         <tr>
           <td class="mono">{{ v.number }}</td>
-          <td><span class="badge {{ statusClass(v.status) }}">{{ v.status }}</span></td>
-          <td><span class="badge {{ typeClass(v.type) }}">{{ v.type }}</span></td>
+          <td><span class="badge {{ statusClass(v.status) }}">{{ v.status | translate }}</span></td>
+          <td><span class="badge {{ typeClass(v.type) }}">{{ v.type | translate }}</span></td>
           <td>{{ v.date }}</td>
           <td>{{ v.party }}</td>
           <td>{{ v.method }}</td>
-          <td class="num bold">{{ formatAmount(v.amount) }}</td>
+          <td class="num bold">{{ formatAmount(v.amount) }} <img class="sar" src="symbol.svg" alt="ر.س"></td>
         </tr>
       }
     </tbody>
