@@ -14,64 +14,46 @@
 
     <div class="sidebar-nav">
 
-      <div class="sidebar-section-label">الحسابات</div>
-
-      <div class="sidebar-dropdown" [class.open]="open() === 'journal'">
-        <div class="sidebar-link has-submenu" [class.active]="open() === 'journal'"
-             (click)="toggle('journal')" title="اليومية">
-          <i class="bi bi-journal-text icon"></i>
-          <span class="link-text">اليومية</span>
+      <!-- الحسابات -->
+      <div class="sidebar-dropdown" [class.open]="open() === 'accounts'">
+        <div class="sidebar-link has-submenu" [class.active]="open() === 'accounts'"
+             (click)="toggle('accounts')" title="الحسابات">
+          <i class="bi bi-calculator icon"></i>
+          <span class="link-text">الحسابات</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
         </div>
         <div class="sidebar-submenu">
-          <a routerLink="/journal" routerLinkActive="active"
-             [routerLinkActiveOptions]="{ exact: true }"
-             class="sidebar-link sidebar-sublink" title="قائمة القيود">
-            <i class="bi bi-list-ul icon"></i>
-            <span class="link-text">قائمة القيود</span>
-          </a>
-          <a routerLink="/journal/new" routerLinkActive="active"
-             class="sidebar-link sidebar-sublink" title="قيد جديد">
-            <i class="bi bi-plus-circle icon"></i>
-            <span class="link-text">قيد جديد</span>
-          </a>
+          <div class="sidebar-link sidebar-sublink" title="حسابات الموردين">
+            <i class="bi bi-arrow-left icon"></i>
+            <span class="link-text">حسابات الموردين</span>
+          </div>
+          <div class="sidebar-link sidebar-sublink" title="حسابات العملاء">
+            <i class="bi bi-arrow-right icon"></i>
+            <span class="link-text">حسابات العملاء</span>
+          </div>
+          <div class="sidebar-link sidebar-sublink" title="التقارير والقوائم المالية">
+            <i class="bi bi-file-earmark-bar-graph icon"></i>
+            <span class="link-text">التقارير والقوائم المالية</span>
+          </div>
         </div>
       </div>
 
-      <div class="sidebar-section-label">التقارير</div>
-
-      <div class="sidebar-dropdown" [class.open]="open() === 'reports'">
-        <div class="sidebar-link has-submenu" [class.active]="open() === 'reports'"
-             (click)="toggle('reports')" title="التقارير">
-          <i class="bi bi-bar-chart-line icon"></i>
-          <span class="link-text">التقارير</span>
-          <i class="bi bi-chevron-down sidebar-chevron"></i>
-        </div>
-        <div class="sidebar-submenu">
-          <a routerLink="/trial-balance" routerLinkActive="active"
-             class="sidebar-link sidebar-sublink" title="ميزان المراجعة">
-            <i class="bi bi-layout-three-columns icon"></i>
-            <span class="link-text">ميزان المراجعة</span>
-          </a>
-        </div>
+      <!-- المشتريات -->
+      <div class="sidebar-link" title="المشتريات">
+        <i class="bi bi-bag icon"></i>
+        <span class="link-text">المشتريات</span>
       </div>
 
-      <div class="sidebar-section-label">البيانات الأساسية</div>
+      <!-- المبيعات -->
+      <div class="sidebar-link" title="المبيعات">
+        <i class="bi bi-shop icon"></i>
+        <span class="link-text">المبيعات</span>
+      </div>
 
-      <div class="sidebar-dropdown" [class.open]="open() === 'master'">
-        <div class="sidebar-link has-submenu" [class.active]="open() === 'master'"
-             (click)="toggle('master')" title="البيانات الأساسية">
-          <i class="bi bi-database icon"></i>
-          <span class="link-text">البيانات الأساسية</span>
-          <i class="bi bi-chevron-down sidebar-chevron"></i>
-        </div>
-        <div class="sidebar-submenu">
-          <a routerLink="/accounts" routerLinkActive="active"
-             class="sidebar-link sidebar-sublink" title="شجرة الحسابات">
-            <i class="bi bi-diagram-3 icon"></i>
-            <span class="link-text">شجرة الحسابات</span>
-          </a>
-        </div>
+      <!-- المخزون -->
+      <div class="sidebar-link" title="المخزون">
+        <i class="bi bi-boxes icon"></i>
+        <span class="link-text">المخزون</span>
       </div>
 
     </div>
@@ -88,8 +70,37 @@
 
   </nav>
 
-  <main class="main-content">
-    <router-outlet />
-  </main>
+  <div class="content-area">
+
+    <header class="topbar">
+      <span class="topbar-title">{{ pageTitle() }}</span>
+
+      <div class="topbar-actions">
+        <button class="topbar-btn topbar-logout" title="تسجيل الخروج">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+
+        <div class="topbar-user">
+          <div class="topbar-avatar">عأ</div>
+          <span class="topbar-name">عبدالرسول أحمد</span>
+        </div>
+
+        <div class="topbar-divider"></div>
+
+        <button class="topbar-btn" title="تغيير اللغة">
+          <i class="bi bi-translate"></i>
+        </button>
+
+        <button class="topbar-btn" (click)="toggleDark()" title="الوضع الليلي">
+          <i class="bi" [class.bi-moon]="!darkMode()" [class.bi-sun]="darkMode()"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <router-outlet />
+    </main>
+
+  </div>
 
 </div>

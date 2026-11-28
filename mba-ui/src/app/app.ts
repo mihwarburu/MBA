@@ -10,20 +10,24 @@ import { filter } from 'rxjs/operators';
 })
 export class App {
   private router = inject(Router);
-  open      = signal<string | null>(null);
-  collapsed = signal<boolean>(false);
+  open       = signal<string | null>(null);
+  collapsed  = signal<boolean>(false);
+  pageTitle  = signal('لوحة التحكم');
+  darkMode   = signal(false);
 
   constructor() {
-    this.syncOpen(this.router.url);
+    this.sync(this.router.url);
     this.router.events.pipe(
       filter(e => e instanceof NavigationEnd)
-    ).subscribe((e: any) => this.syncOpen(e.url));
+    ).subscribe((e: any) => this.sync(e.url));
   }
 
-  private syncOpen(url: string) {
-    if (url.startsWith('/journal'))            this.open.set('journal');
-    else if (url.startsWith('/trial-balance')) this.open.set('reports');
-    else if (url.startsWith('/accounts'))      this.open.set('master');
+  private sync(url: string) {
+    if (url.startsWith('/journal/new'))        { this.open.set('journal');  this.pageTitle.set('قيد جديد'); }
+    else if (url.startsWith('/journal'))       { this.open.set('journal');  this.pageTitle.set('قيود اليومية'); }
+    else if (url.startsWith('/trial-balance')) { this.open.set('reports');  this.pageTitle.set('ميزان المراجعة'); }
+    else if (url.startsWith('/accounts'))      { this.open.set('master');   this.pageTitle.set('شجرة الحسابات'); }
+    else                                       {                             this.pageTitle.set('لوحة التحكم'); }
   }
 
   toggle(key: string) {
@@ -36,4 +40,5 @@ export class App {
   }
 
   toggleSidebar() { this.collapsed.update(v => !v); }
+  toggleDark()    { this.darkMode.update(v => !v); }
 }
