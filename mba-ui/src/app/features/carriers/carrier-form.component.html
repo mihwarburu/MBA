@@ -1,0 +1,68 @@
+@if (saved()) {
+  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> تم حفظ الناقل بنجاح</div>
+}
+<div class="page-header">
+  <div class="page-title-group">
+    <button class="btn-back" (click)="cancel()"><i class="bi bi-arrow-right"></i></button>
+    <h2>ناقل جديد</h2>
+  </div>
+  <div class="header-actions">
+    <button class="btn-secondary" (click)="cancel()">إلغاء</button>
+    <button class="btn-primary" [disabled]="!isValid()" (click)="save()"><i class="bi bi-floppy"></i> حفظ</button>
+  </div>
+</div>
+<div class="form-cards">
+  <div class="form-card">
+    <div class="card-header"><i class="bi bi-info-circle"></i> المعلومات الأساسية</div>
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field"><label>الاسم <span class="req">*</span></label><input type="text" [value]="name()" (input)="name.set($any($event.target).value)" placeholder="اسم الناقل" /></div>
+        <div class="field"><label>معلومات التواصل</label><input type="text" [value]="contactInfo()" (input)="contactInfo.set($any($event.target).value)" placeholder="رقم الهاتف" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>رقم الهوية الوطنية</label><input type="text" [value]="nationalId()" (input)="nationalId.set($any($event.target).value)" placeholder="1XXXXXXXXX" /></div>
+        <div class="field"><label>الرقم الضريبي (15 رقم)</label><input type="text" maxlength="15" [value]="taxNumber()" (input)="taxNumber.set($any($event.target).value)" placeholder="300XXXXXXXXXXXX" /></div>
+      </div>
+      <div class="field">
+        <label>المورد المرتبط</label>
+        <select [value]="vendorId()" (change)="vendorId.set($any($event.target).value)">
+          <option value="">— اختر المورد (اختياري) —</option>
+          @for (v of vendors; track v) {
+            <option [value]="v">{{ v }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="form-card">
+    <div class="card-header"><i class="bi bi-geo-alt"></i> العنوان الوطني</div>
+    <div class="card-body">
+      <div class="field-row three">
+        <div class="field"><label>الدولة</label><input type="text" [value]="country()" (input)="country.set($any($event.target).value)" /></div>
+        <div class="field"><label>المنطقة / المدينة</label><input type="text" [value]="state()" (input)="state.set($any($event.target).value)" /></div>
+        <div class="field"><label>الحي</label><input type="text" [value]="district()" (input)="district.set($any($event.target).value)" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>الشارع</label><input type="text" [value]="street()" (input)="street.set($any($event.target).value)" /></div>
+        <div class="field"><label>الرمز البريدي</label><input type="text" [value]="postal()" (input)="postal.set($any($event.target).value)" /></div>
+      </div>
+    </div>
+  </div>
+  <div class="form-card">
+    <div class="card-header">
+      <span><i class="bi bi-geo"></i> عنوان الشحن</span>
+      <button type="button" class="btn-copy" (click)="copyAddress()"><i class="bi bi-copy"></i> نفس العنوان الوطني</button>
+    </div>
+    <div class="card-body">
+      <div class="field-row three">
+        <div class="field"><label>الدولة</label><input type="text" [value]="shipCountry()" (input)="shipCountry.set($any($event.target).value)" /></div>
+        <div class="field"><label>المنطقة / المدينة</label><input type="text" [value]="shipState()" (input)="shipState.set($any($event.target).value)" /></div>
+        <div class="field"><label>الحي</label><input type="text" [value]="shipDistrict()" (input)="shipDistrict.set($any($event.target).value)" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>الشارع</label><input type="text" [value]="shipStreet()" (input)="shipStreet.set($any($event.target).value)" /></div>
+        <div class="field"><label>الرمز البريدي</label><input type="text" [value]="shipPostal()" (input)="shipPostal.set($any($event.target).value)" /></div>
+      </div>
+    </div>
+  </div>
+</div>

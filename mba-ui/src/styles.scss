@@ -261,6 +261,10 @@ body {
   &.active { background: var(--navy) !important; color: #fff !important; font-weight: 600 !important; }
 }
 
+.sidebar-mini-divider {
+  height: 1px; background: var(--border); margin: 4px 12px;
+}
+
 /* ── Sidebar footer ── */
 .sidebar-footer {
   border-top: 1px solid var(--border);
@@ -410,6 +414,12 @@ body {
     &:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(123,167,196,.18); }
   }
   label { color: var(--text-2); font-size: 13px; font-weight: 500; }
+  .btn-clear {
+    background: none; border: 1px solid #cbd5e1; color: #64748b;
+    border-radius: var(--radius-sm); padding: 7px 12px; font-size: 13px;
+    cursor: pointer; font-family: inherit; display: flex; align-items: center; gap: 6px;
+    &:hover { border-color: #ef4444; color: #ef4444; background: #fef2f2; }
+  }
 }
 
 /* ── Table ── */

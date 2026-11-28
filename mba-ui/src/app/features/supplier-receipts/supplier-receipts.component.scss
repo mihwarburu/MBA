@@ -1,0 +1,120 @@
+:host { display: block; padding: 24px; }
+
+.supplier-banner {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px;
+  padding: 12px 20px; margin-bottom: 16px; font-size: 14px;
+  .supplier-name  { font-weight: 600; color: #92400e; font-size: 15px; }
+  .supplier-total { color: #78350f; }
+}
+
+.chip-num {
+  background: var(--navy); color: #fff;
+  border-radius: 20px; padding: 2px 10px; font-size: 12px; white-space: nowrap;
+}
+.plate { background: #f1f5f9; border-radius: 4px; padding: 2px 6px; font-size: 12px; }
+.vat-col { color: #64748b; }
+
+.badge-material {
+  background: #e0f2fe; color: #0369a1;
+  border-radius: 20px; padding: 2px 10px; font-size: 12px;
+}
+
+.btn-print {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: none; border: 1px solid var(--navy); color: var(--navy);
+  border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+  font-family: inherit;
+  &:hover { background: var(--navy); color: #fff; }
+}
+
+.action-col { text-align: center; white-space: nowrap; }
+.total-label { font-weight: 600; color: #374151; }
+.total-cell  { background: #f0f7fc; }
+
+/* ── Print Overlay ── */
+.print-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+.print-modal {
+  background: #fff; border-radius: 12px; padding: 32px;
+  width: 680px; max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+/* ── Receipt Document ── */
+.receipt-doc { direction: rtl; font-family: 'Tajawal', sans-serif; }
+
+.receipt-header {
+  background: var(--navy); color: #fff;
+  border-radius: 8px 8px 0 0; padding: 20px 24px; text-align: center;
+  margin-bottom: 0;
+  .receipt-co-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .receipt-title   { font-size: 24px; font-weight: 800; letter-spacing: 1px; }
+  .receipt-meta    { margin-top: 10px; display: flex; justify-content: center; gap: 32px; font-size: 14px;
+    strong.mono { font-family: 'Courier New', monospace; font-size: 15px; }
+  }
+}
+
+.receipt-info {
+  background: #fffbeb; border: 1px solid #fcd34d;
+  padding: 16px 24px; margin: 0 0 16px;
+  .info-row {
+    display: flex; justify-content: space-between; padding: 6px 0;
+    border-bottom: 1px dashed #fde68a;
+    &:last-child { border-bottom: none; }
+  }
+  .info-label { font-weight: 600; color: #92400e; }
+  .info-value { color: #374151; }
+  .info-value.mono { font-family: 'Courier New', monospace; }
+}
+
+.receipt-table {
+  width: 100%; border-collapse: collapse; margin-bottom: 20px;
+  th, td { border: 1px solid #e5e7eb; padding: 10px 14px; font-size: 13px; }
+  th { background: #f8fafc; font-weight: 600; color: #374151; text-align: center; }
+  td { text-align: center; }
+  td.num { text-align: left; font-family: 'Courier New', monospace; }
+}
+
+.receipt-totals {
+  border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;
+  margin-bottom: 24px;
+  .totals-row {
+    display: flex; justify-content: space-between; padding: 10px 20px;
+    border-bottom: 1px solid #f3f4f6; font-size: 14px;
+    &:last-child { border-bottom: none; }
+  }
+  .total-owed {
+    background: #fffbeb; color: #92400e; font-weight: 700; font-size: 15px;
+  }
+}
+
+.receipt-signatures {
+  display: flex; justify-content: space-around; padding-top: 24px;
+  border-top: 1px dashed #d1d5db;
+  .sig-block { text-align: center; width: 120px; }
+  .sig-line  { border-bottom: 1px solid #374151; height: 40px; margin-bottom: 8px; }
+  .sig-label { font-size: 13px; color: #6b7280; }
+}
+
+.modal-actions {
+  display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;
+  padding-top: 20px; border-top: 1px solid #e5e7eb;
+}
+
+.btn-secondary {
+  background: #f1f5f9; border: none; color: #374151;
+  padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;
+  font-family: inherit;
+  &:hover { background: #e2e8f0; }
+}
+
+@media print {
+  .print-overlay { position: static; background: none; }
+  .print-modal   { box-shadow: none; padding: 0; width: 100%; border-radius: 0; }
+  .no-print      { display: none !important; }
+  :host > *:not(.print-overlay) { display: none !important; }
+}

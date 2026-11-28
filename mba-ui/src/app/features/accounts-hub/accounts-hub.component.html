@@ -1,0 +1,18 @@
+<div class="hub-grid">
+  @for (col of columns; track col.title) {
+    <div class="hub-card">
+      <div class="hub-card-header">{{ col.title }}</div>
+      <ul class="hub-card-list">
+        @for (item of col.items; track item.label) {
+          <li class="hub-card-item" [class.linked]="!!item.route">
+            @if (item.route) {
+              <a [routerLink]="item.route">{{ item.label }}</a>
+            } @else {
+              {{ item.label }}
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

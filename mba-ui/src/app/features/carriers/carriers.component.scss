@@ -1,0 +1,17 @@
+:host { display: block; padding: 24px; }
+.page-title-wrap { display: flex; align-items: center; gap: 14px; }
+.page-icon { width:42px;height:42px;border-radius:8px;flex-shrink:0;background:rgba(123,167,196,.15);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:18px; }
+.page-sub { font-size:12px;color:#64748b;margin-top:2px; }
+.count-chip { margin-inline-start:auto;background:#f1f5f9;border:1px solid var(--border);color:#374151;border-radius:20px;padding:4px 14px;font-size:13px;font-weight:600; }
+.entity-cell { display:flex;align-items:center;gap:10px; }
+.avatar { width:32px;height:32px;border-radius:50%;flex-shrink:0;background:rgba(123,167,196,.18);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px; &.muted{background:rgba(100,116,139,.12);color:#64748b;} }
+.entity-name { font-weight:600;color:#1e293b; }
+.tax-pill { display:inline-flex;padding:2px 10px;border-radius:4px;font-size:11.5px;font-weight:600;background:rgba(123,167,196,.1);border:1px solid rgba(123,167,196,.25);color:#334155; }
+.contact-cell { font-size:13px;color:#334155; }
+.city-cell { font-size:13px;color:#64748b; }
+.text-center { text-align:center; }
+.status-badge { display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap; &.active{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#059669;} &.inactive{background:rgba(100,116,139,.1);border-color:rgba(100,116,139,.3);color:#64748b;} }
+.inactive { opacity:.6; }
+.row-acts { display:flex;align-items:center;justify-content:center;gap:4px;opacity:0;transition:opacity .15s; }
+.md-row:hover .row-acts { opacity:1; }
+.act { display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:4px;border:none;background:transparent;cursor:pointer;font-size:13px;color:#94a3b8; &.act-blue:hover{background:rgba(59,130,246,.12);color:#2563eb;} &.act-amber:hover{background:rgba(217,119,6,.12);color:#b45309;} &.act-red:hover{background:rgba(239,68,68,.12);color:#dc2626;} }

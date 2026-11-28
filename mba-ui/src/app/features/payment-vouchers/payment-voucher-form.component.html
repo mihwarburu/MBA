@@ -1,0 +1,101 @@
+<div class="pv-header">
+  <div class="pv-title-row">
+    <h2>سندات القبض والصرف جديد</h2>
+    <span class="save-status" [class.saved]="saved()">
+      <i class="bi" [class.bi-circle-fill]="!saved()" [class.bi-check-circle-fill]="saved()"></i>
+      {{ saved() ? 'تم الحفظ' : 'لم يتم الحفظ' }}
+    </span>
+  </div>
+  <div class="pv-actions">
+    <button class="btn-primary" (click)="save()">
+      <i class="bi bi-floppy"></i> حفظ
+    </button>
+    <button class="btn-secondary" (click)="cancel()">إلغاء</button>
+  </div>
+</div>
+
+<div class="pv-body">
+
+  <!-- Section 1: نوع السند -->
+  <div class="form-card">
+    <h3 class="section-heading">نوع السند الدفع</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>سلسلة الترقيم *</label>
+        <select [(ngModel)]="form.series">
+          <option>PAY-</option>
+          <option>REC-</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>تاريخ إصدار الفاتورة *</label>
+        <input type="date" [(ngModel)]="form.date" />
+      </div>
+      <div class="form-group">
+        <label>نوع السداد *</label>
+        <select [(ngModel)]="form.paymentType">
+          @for (t of paymentTypes; track t) {
+            <option>{{ t }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>طريقة الدفع</label>
+        <select [(ngModel)]="form.method">
+          @for (m of methods; track m) {
+            <option>{{ m }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: المدفوعات من/إلى -->
+  <div class="form-card">
+    <h3 class="section-heading">المدفوعات من/إلى</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>نوع الطرف المعني</label>
+        <select [(ngModel)]="form.partyType">
+          @for (p of partyTypes; track p) {
+            <option>{{ p }}</option>
+          }
+        </select>
+      </div>
+      <div class="form-group">
+        <label>الطرف المعني</label>
+        <input type="text" [(ngModel)]="form.party" placeholder="اختر الطرف..." />
+      </div>
+      <div class="form-group full">
+        <label>إسم الطرف المعني</label>
+        <input type="text" [(ngModel)]="form.partyName" placeholder="سيتم تعبئته تلقائياً" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: الحسابات -->
+  <div class="form-card">
+    <button class="section-toggle" (click)="accountsOpen.update(v => !v)">
+      <h3 class="section-heading">الحسابات</h3>
+      <i class="bi" [class.bi-chevron-up]="accountsOpen()" [class.bi-chevron-down]="!accountsOpen()"></i>
+    </button>
+
+    @if (accountsOpen()) {
+      <div class="form-grid accounts-grid">
+        <div class="form-group full">
+          <label>مدفوع من حساب *</label>
+          <input type="text" [(ngModel)]="form.fromAccount" />
+        </div>
+        <div class="form-group">
+          <label>Account Currency (From) *</label>
+          <div class="read-field">{{ form.currency }}</div>
+        </div>
+        <div class="form-group">
+          <label>Account Balance (From)</label>
+          <div class="read-field balance">﷼ {{ formatBalance(form.balance) }}</div>
+        </div>
+      </div>
+    }
+  </div>
+
+</div>

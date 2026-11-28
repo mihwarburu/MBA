@@ -1,0 +1,14 @@
+:host { display: block; padding: 24px; }
+.page-title-wrap { display: flex; align-items: center; gap: 14px; }
+.page-icon { width:42px;height:42px;border-radius:8px;flex-shrink:0;background:rgba(123,167,196,.15);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:18px; }
+.page-sub { font-size:12px;color:#64748b;margin-top:2px; }
+.count-chip { margin-inline-start:auto;background:#f1f5f9;border:1px solid var(--border);color:#374151;border-radius:20px;padding:4px 14px;font-size:13px;font-weight:600; }
+.plate-chip { display:inline-flex;padding:4px 12px;border-radius:6px;font-size:13px;font-weight:700;background:#f1f5f9;border:1px solid var(--border);color:#1e293b;letter-spacing:.03em; }
+.entity-cell { display:flex;align-items:center;gap:10px; }
+.avatar { width:32px;height:32px;border-radius:50%;flex-shrink:0;background:rgba(123,167,196,.18);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px; }
+.entity-name { font-weight:600;color:#1e293b; }
+.city-cell { font-size:13px;color:#64748b; }
+.text-center { text-align:center; }
+.row-acts { display:flex;align-items:center;justify-content:center;gap:4px;opacity:0;transition:opacity .15s; }
+.md-row:hover .row-acts { opacity:1; }
+.act { display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:4px;border:none;background:transparent;cursor:pointer;font-size:13px;color:#94a3b8; &.act-blue:hover{background:rgba(59,130,246,.12);color:#2563eb;} &.act-amber:hover{background:rgba(217,119,6,.12);color:#b45309;} &.act-red:hover{background:rgba(239,68,68,.12);color:#dc2626;} }

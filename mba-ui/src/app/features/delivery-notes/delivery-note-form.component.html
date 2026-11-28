@@ -1,0 +1,137 @@
+@if (saved()) {
+  <div class="saved-banner"><i class="bi bi-check-circle-fill"></i> تم حفظ وصل التسليم بنجاح</div>
+}
+
+<div class="page-header">
+  <div class="page-title-group">
+    <button class="btn-back" (click)="cancel()"><i class="bi bi-arrow-right"></i></button>
+    <h2>وصل تسليم جديد</h2>
+  </div>
+  <div class="header-actions">
+    <button class="btn-secondary" (click)="cancel()">إلغاء</button>
+    <button class="btn-primary" [disabled]="!isValid()" (click)="save()">
+      <i class="bi bi-floppy"></i> حفظ الوصل
+    </button>
+  </div>
+</div>
+
+<div class="form-grid">
+
+  <!-- Card 1: بيانات الوصل -->
+  <div class="form-card">
+    <div class="card-header"><i class="bi bi-file-earmark-text"></i> بيانات الوصل</div>
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field">
+          <label>رقم الوصل</label>
+          <input type="text" [value]="invoiceNumber()" (input)="invoiceNumber.set($any($event.target).value)" />
+        </div>
+        <div class="field">
+          <label>التاريخ</label>
+          <input type="date" [value]="invoiceDate()" (input)="invoiceDate.set($any($event.target).value)" />
+        </div>
+      </div>
+      <div class="field">
+        <label>العميل <span class="req">*</span></label>
+        <select [value]="customerId()" (change)="customerId.set($any($event.target).value)">
+          <option value="">— اختر العميل —</option>
+          @for (c of customers; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label>الوجهة <span class="req">*</span></label>
+        <select [value]="destination()" (change)="destination.set($any($event.target).value)">
+          <option value="">— اختر الوجهة —</option>
+          @for (d of destinations; track d) {
+            <option [value]="d">{{ d }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: بيانات النقل -->
+  <div class="form-card">
+    <div class="card-header"><i class="bi bi-truck"></i> بيانات النقل</div>
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field">
+          <label>رقم اللوحة <span class="req">*</span></label>
+          <input type="text" placeholder="أ ب ج 1234"
+            [value]="plate()" (input)="onPlateChange($any($event.target).value)" />
+          @if (plate() && !carrier()) {
+            <span class="field-hint">لوحة غير معروفة — سيُنشأ ناقل جديد</span>
+          }
+        </div>
+        <div class="field">
+          <label>الناقل</label>
+          <input type="text" placeholder="يُملأ تلقائياً من اللوحة"
+            [value]="carrier()" (input)="carrier.set($any($event.target).value)" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>الكمية (م³) <span class="req">*</span></label>
+          <input type="number" min="0" step="0.5" placeholder="0.00"
+            [value]="quantity() ?? ''" (input)="quantity.set(+$any($event.target).value || null)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: التسعير -->
+  <div class="form-card">
+    <div class="card-header"><i class="bi bi-currency-dollar"></i> التسعير</div>
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field">
+          <label>سعر البيع للعميل (ر.س/م³) <span class="req">*</span></label>
+          <input type="number" min="0" step="1" placeholder="0.00"
+            [value]="salePrice() ?? ''" (input)="salePrice.set(+$any($event.target).value || null)" />
+        </div>
+        <div class="field">
+          <label>سعر النقل للناقل (ر.س/م³) <span class="req">*</span></label>
+          <input type="number" min="0" step="1" placeholder="0.00"
+            [value]="carryPrice() ?? ''" (input)="carryPrice.set(+$any($event.target).value || null)" />
+        </div>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle-label">
+          <input type="checkbox" [checked]="carrierTaxed()" (change)="carrierTaxed.set($any($event.target).checked)" />
+          احتساب ضريبة القيمة المضافة على فاتورة الناقل
+        </label>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Live Preview Cards -->
+@if ((quantity() ?? 0) > 0 && ((salePrice() ?? 0) > 0 || (carryPrice() ?? 0) > 0)) {
+  <div class="preview-section">
+    <h3 class="preview-title"><i class="bi bi-calculator"></i> معاينة الفواتير</h3>
+    <div class="preview-grid">
+
+      <div class="preview-card client-card">
+        <div class="preview-card-header">فاتورة العميل</div>
+        <div class="preview-row"><span>قبل الضريبة</span><span>{{ fmt(clientBeforeTax()) }} ر.س</span></div>
+        <div class="preview-row"><span>ضريبة القيمة المضافة (15%)</span><span>{{ fmt(clientVat()) }} ر.س</span></div>
+        <div class="preview-row total-row"><span>الإجمالي المستحق</span><strong>{{ fmt(clientTotal()) }} ر.س</strong></div>
+      </div>
+
+      <div class="preview-card carrier-card">
+        <div class="preview-card-header">فاتورة الناقل</div>
+        <div class="preview-row"><span>قبل الضريبة</span><span>{{ fmt(carrierBeforeTax()) }} ر.س</span></div>
+        @if (carrierTaxed()) {
+          <div class="preview-row"><span>ضريبة القيمة المضافة (15%)</span><span>{{ fmt(carrierVat()) }} ر.س</span></div>
+        } @else {
+          <div class="preview-row muted"><span>بدون ضريبة</span><span>—</span></div>
+        }
+        <div class="preview-row total-row"><span>الإجمالي المستحق</span><strong>{{ fmt(carrierTotal()) }} ر.س</strong></div>
+      </div>
+
+    </div>
+  </div>
+}

@@ -2,7 +2,7 @@
 
   <nav class="sidebar" [class.collapsed]="collapsed()">
 
-    <a class="sidebar-brand" routerLink="/journal">
+    <a class="sidebar-brand" routerLink="/">
       <div class="sidebar-brand-icon">
         <img src="logo.png" alt="Logo" />
       </div>
@@ -16,21 +16,25 @@
 
       <!-- الحسابات -->
       <div class="sidebar-dropdown" [class.open]="open() === 'accounts'">
-        <div class="sidebar-link has-submenu" [class.active]="open() === 'accounts'"
-             (click)="toggle('accounts')" title="الحسابات">
+        <a class="sidebar-link has-submenu" [class.active]="open() === 'accounts'"
+             (click)="toggle('accounts')" routerLink="/accounts-hub" title="الحسابات">
           <i class="bi bi-calculator icon"></i>
           <span class="link-text">الحسابات</span>
           <i class="bi bi-chevron-down sidebar-chevron"></i>
-        </div>
+        </a>
         <div class="sidebar-submenu">
-          <div class="sidebar-link sidebar-sublink" title="حسابات الموردين">
+          <a class="sidebar-link sidebar-sublink" routerLink="/payables" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}" title="حسابات الموردين">
             <i class="bi bi-arrow-left icon"></i>
             <span class="link-text">حسابات الموردين</span>
-          </div>
-          <div class="sidebar-link sidebar-sublink" title="حسابات العملاء">
+          </a>
+          <div class="sidebar-mini-divider"></div>
+          <a class="sidebar-link sidebar-sublink" routerLink="/receivables" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}" title="حسابات العملاء">
             <i class="bi bi-arrow-right icon"></i>
             <span class="link-text">حسابات العملاء</span>
-          </div>
+          </a>
+          <div class="sidebar-mini-divider"></div>
           <div class="sidebar-link sidebar-sublink" title="التقارير والقوائم المالية">
             <i class="bi bi-file-earmark-bar-graph icon"></i>
             <span class="link-text">التقارير والقوائم المالية</span>
@@ -39,21 +43,85 @@
       </div>
 
       <!-- المشتريات -->
-      <div class="sidebar-link" title="المشتريات">
-        <i class="bi bi-bag icon"></i>
-        <span class="link-text">المشتريات</span>
+      <div class="sidebar-dropdown" [class.open]="open() === 'purchases'">
+        <a class="sidebar-link has-submenu" [class.active]="open() === 'purchases'"
+             (click)="toggle('purchases')" routerLink="/purchases" title="المشتريات">
+          <i class="bi bi-bag icon"></i>
+          <span class="link-text">المشتريات</span>
+          <i class="bi bi-chevron-down sidebar-chevron"></i>
+        </a>
+        <div class="sidebar-submenu">
+          <a class="sidebar-link sidebar-sublink" routerLink="/purchases" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}" title="نظرة عامة">
+            <i class="bi bi-grid icon"></i>
+            <span class="link-text">نظرة عامة</span>
+          </a>
+          <a class="sidebar-link sidebar-sublink" routerLink="/supplier-receipts" routerLinkActive="active" title="سندات الاستلام">
+            <i class="bi bi-box-seam icon"></i>
+            <span class="link-text">سندات الاستلام</span>
+          </a>
+          <div class="sidebar-mini-divider"></div>
+          <a class="sidebar-link sidebar-sublink" routerLink="/vendors" routerLinkActive="active" title="الموردون">
+            <i class="bi bi-shop icon"></i>
+            <span class="link-text">الموردون</span>
+          </a>
+        </div>
       </div>
 
       <!-- المبيعات -->
-      <div class="sidebar-link" title="المبيعات">
-        <i class="bi bi-shop icon"></i>
-        <span class="link-text">المبيعات</span>
+      <div class="sidebar-dropdown" [class.open]="open() === 'sales'">
+        <a class="sidebar-link has-submenu" [class.active]="open() === 'sales'"
+             (click)="toggle('sales')" routerLink="/sales" title="المبيعات">
+          <i class="bi bi-shop icon"></i>
+          <span class="link-text">المبيعات</span>
+          <i class="bi bi-chevron-down sidebar-chevron"></i>
+        </a>
+        <div class="sidebar-submenu">
+          <a class="sidebar-link sidebar-sublink" routerLink="/sales" routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}" title="نظرة عامة">
+            <i class="bi bi-grid icon"></i>
+            <span class="link-text">نظرة عامة</span>
+          </a>
+          <a class="sidebar-link sidebar-sublink" routerLink="/delivery-notes" routerLinkActive="active" title="وصول التسليم">
+            <i class="bi bi-truck icon"></i>
+            <span class="link-text">وصول التسليم</span>
+          </a>
+          <a class="sidebar-link sidebar-sublink" routerLink="/delivery-notes/new" routerLinkActive="active" title="وصل تسليم جديد">
+            <i class="bi bi-plus-circle icon"></i>
+            <span class="link-text">وصل جديد</span>
+          </a>
+          <div class="sidebar-mini-divider"></div>
+        </div>
       </div>
 
       <!-- المخزون -->
       <div class="sidebar-link" title="المخزون">
         <i class="bi bi-boxes icon"></i>
         <span class="link-text">المخزون</span>
+      </div>
+
+      <!-- الأصول -->
+      <div class="sidebar-link" title="الأصول">
+        <i class="bi bi-building icon"></i>
+        <span class="link-text">الأصول</span>
+      </div>
+
+      <!-- الموارد البشرية -->
+      <div class="sidebar-link" title="الموارد البشرية">
+        <i class="bi bi-people icon"></i>
+        <span class="link-text">الموارد البشرية</span>
+      </div>
+
+      <!-- المشاريع -->
+      <div class="sidebar-link" title="المشاريع">
+        <i class="bi bi-kanban icon"></i>
+        <span class="link-text">المشاريع</span>
+      </div>
+
+      <!-- المستخدمين -->
+      <div class="sidebar-link" title="المستخدمين">
+        <i class="bi bi-person-gear icon"></i>
+        <span class="link-text">المستخدمين</span>
       </div>
 
     </div>
