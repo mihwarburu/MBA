@@ -2,6 +2,7 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 export interface Vehicle {
   id: string; plateNumber: string; carrierName: string; notes: string;
@@ -17,7 +18,7 @@ const MOCK: Vehicle[] = [
 
 @Component({
   selector: 'app-vehicles',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './vehicles.component.html',
   styleUrl: './vehicles.component.scss'
 })

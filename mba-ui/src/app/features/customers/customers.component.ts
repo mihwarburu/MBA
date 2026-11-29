@@ -2,6 +2,7 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../core/translate.pipe';
 
 export interface Customer {
   id: string; name: string; taxId: string; contactInfo: string; city: string; isActive: boolean;
@@ -17,7 +18,7 @@ const MOCK: Customer[] = [
 
 @Component({
   selector: 'app-customers',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink, TranslatePipe],
   templateUrl: './customers.component.html',
   styleUrl: './customers.component.scss'
 })
